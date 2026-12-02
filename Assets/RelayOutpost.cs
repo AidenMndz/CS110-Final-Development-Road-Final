@@ -12,6 +12,8 @@ public sealed class RelayOutpost : MonoBehaviour
     private Vector2 movement;
     private EscapeBotProfile profile;
     private Texture2D wheel;
+    private RenderTexture workshopPreview;
+    [SerializeField] private string openingLog = "Station log: Crew signal lost. Emergency power only.";
     private bool showHint;
     private Rect hintButton = new Rect(664, 91, 112, 25);
     private GUIStyle titleStyle;
@@ -58,7 +60,13 @@ public sealed class RelayOutpost : MonoBehaviour
         }
         if (menu)
         {
+            if (Input.GetKeyDown(KeyCode.T))
+                workshop = !workshop;
+            if (workshop && Input.GetKeyDown(KeyCode.Tab))
+                editingRobot = 1 - editingRobot;
             facility.Update(delivery);
+            if (workshop)
+                workshopPreview = facility.Preview(editingRobot);
             PositionCamera();
             backdrop.Update(delivery.Level.Number);
             return;
@@ -245,10 +253,11 @@ public sealed class RelayOutpost : MonoBehaviour
 
         if (!workshop)
         {
-            GUI.Label(new Rect(105, 122, 480, 28), $"{profile.Cleared} of {OutpostLevel.Count} sectors cleared", textStyle);
+            GUI.Label(new Rect(105, 102, 570, 22), openingLog, textStyle);
+            GUI.Label(new Rect(105, 126, 480, 28), $"{profile.Cleared} of {OutpostLevel.Count} sectors cleared", textStyle);
             if (GUI.Button(new Rect(105, 169, 171, 37), "Resume"))
                 menu = false;
-            if (GUI.Button(new Rect(289, 169, 171, 37), "Robot Workshop"))
+            if (GUI.Button(new Rect(289, 169, 171, 37), "Robot Workshop [T]"))
                 workshop = true;
 
             GUI.Label(new Rect(105, 231, 260, 28), "Select a sector", textStyle);
@@ -265,9 +274,9 @@ public sealed class RelayOutpost : MonoBehaviour
 
         if (GUI.Button(new Rect(561, 74, 130, 29), "Back"))
             workshop = false;
-        if (GUI.Button(new Rect(105, 118, 95, 27), editingRobot == 0 ? "Atlas selected" : "Atlas"))
+        if (GUI.Button(new Rect(105, 118, 95, 27), "Atlas"))
             editingRobot = 0;
-        if (GUI.Button(new Rect(206, 118, 95, 27), editingRobot == 1 ? "Ember selected" : "Ember"))
+        if (GUI.Button(new Rect(206, 118, 95, 27), "Ember"))
             editingRobot = 1;
 
         var colorRect = new Rect(112, 160, 199, 199);
@@ -285,15 +294,18 @@ public sealed class RelayOutpost : MonoBehaviour
             }
         }
 
-        Fill(331, 165, 36, 36, profile.Paint(editingRobot));
-        GUI.Label(new Rect(378, 167, 270, 28), "Paint preview", textStyle);
+        Frame(326, 151, 348, 149, Night, Steel);
+        if (workshopPreview != null)
+            GUI.DrawTexture(new Rect(328, 153, 344, 145), workshopPreview, ScaleMode.ScaleToFit);
+        GUI.Label(new Rect(334, 155, 112, 20), editingRobot == 0 ? "ATLAS" : "EMBER", detailStyle);
+        Fill(644, 160, 20, 20, profile.Paint(editingRobot));
         string[] categories = { "Hat", "Face", "Mustache" };
         for (int slot = 0; slot < categories.Length; slot++)
         {
             int style = profile.Styles[editingRobot, slot];
             int count = profile.Options(slot);
             string choice = style == 0 ? "Default" : $"Style {style}";
-            float y = 224 + slot * 49;
+            float y = 307 + slot * 33;
             GUI.Label(new Rect(331, y, 185, 28), $"{categories[slot]}   {choice}", textStyle);
             GUI.enabled = count > 0;
             if (GUI.Button(new Rect(526, y, 146, 29), count == 0 ? "Locked" : "Next style"))

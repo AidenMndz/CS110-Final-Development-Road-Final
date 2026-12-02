@@ -13,7 +13,7 @@ internal sealed class SectorBackdrop
         new Color(0.37f, 0.67f, 0.59f), new Color(0.86f, 0.48f, 0.23f)
     };
 
-    private readonly Camera camera;
+    private readonly Mesh skyMesh;
     private readonly Transform panel;
     private readonly Material material;
     private readonly Texture2D[] textures = new Texture2D[4];
@@ -21,12 +21,18 @@ internal sealed class SectorBackdrop
 
     public SectorBackdrop(Camera camera)
     {
-        this.camera = camera;
-        var backdrop = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        var backdrop = GameObject.CreatePrimitive(PrimitiveType.Sphere);
         backdrop.name = "Space through the station windows";
         Object.Destroy(backdrop.GetComponent<Collider>());
         panel = backdrop.transform;
-        panel.SetParent(camera.transform, false);
+        panel.localScale = Vector3.one * (camera.farClipPlane * 1.44f);
+        var filter = backdrop.GetComponent<MeshFilter>();
+        skyMesh = Object.Instantiate(filter.sharedMesh);
+        int[] triangles = skyMesh.triangles;
+        for (int i = 0; i < triangles.Length; i += 3)
+            (triangles[i], triangles[i + 1]) = (triangles[i + 1], triangles[i]);
+        skyMesh.triangles = triangles;
+        filter.sharedMesh = skyMesh;
         var renderer = backdrop.GetComponent<MeshRenderer>();
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         renderer.receiveShadows = false;
@@ -45,17 +51,13 @@ internal sealed class SectorBackdrop
             material.mainTexture = textures[section];
         }
 
-        float distance = camera.farClipPlane * 0.92f;
-        float height = camera.orthographic ? camera.orthographicSize * 2 :
-            2 * distance * Mathf.Tan(camera.fieldOfView * Mathf.Deg2Rad / 2);
-        panel.localPosition = new Vector3(0, 0, distance);
-        panel.localScale = new Vector3(height * camera.aspect * 1.002f, height * 1.002f, 1);
     }
 
     public void Dispose()
     {
         Object.Destroy(panel.gameObject);
         Object.Destroy(material);
+        Object.Destroy(skyMesh);
         foreach (Texture2D texture in textures)
         {
             if (texture != null)
@@ -70,7 +72,7 @@ internal sealed class SectorBackdrop
         var pixels = new Color32[width * height];
         var random = new System.Random(theme * 111 + 73);
         float planetX = theme % 2 == 0 ? 0.83f : 0.15f;
-        float planetY = theme < 2 ? 0.72f : 0.31f;
+        float planetY = theme < 2 ? 0.48f : 0.39f;
         float radius = theme == 3 ? 0.23f : 0.16f;
         var baseline = new Color(0.024f, 0.04f, 0.078f);
 
@@ -130,7 +132,8 @@ internal sealed class SectorBackdrop
         }
 
         var texture = new Texture2D(width, height, TextureFormat.RGB24, false);
-        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.wrapModeU = TextureWrapMode.Repeat;
+        texture.wrapModeV = TextureWrapMode.Clamp;
         texture.SetPixels32(pixels);
         texture.Apply(false, true);
         return texture;

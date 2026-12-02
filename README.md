@@ -37,3 +37,5 @@ Run `dotnet run --project Checks/Checks.csproj` with the .NET 10 SDK to verify t
 ## Space backdrops
 
 Levels 1–5 share a blue planet, 6–10 a violet nebula and rose planet, 11–15 a teal ringed planet, and 16–20 a rust-colored giant. The backdrop is visible in both camera modes.
+
+The station sits inside a fixed sky dome. Orbiting the camera changes which part of the sky you see. The Workshop renders the selected robot and its equipped cosmetics in a live 3D preview. The opening station log is editable on the Relay Outpost component in the scene.
