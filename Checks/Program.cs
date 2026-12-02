@@ -47,3 +47,159 @@ void Check(bool condition, string label)
         throw new Exception(label);
     Console.WriteLine("PASS " + label);
 }
+
+for (int number = 2; number <= 10; number++)
+{
+    game = new Delivery(number);
+    var level = game.Level;
+    Check(!game.SecurityOpen && game.Lights != level.Goal, $"Level {number} starts locked");
+
+    Route(new Vector2(500, 260));
+    for (int step = 0; step < 12; step++)
+        game.Move(Vector2.UnitX, 0.05f);
+    Check(game.Position.X <= 511, $"Level {number} blocks the secured cell");
+
+    int solution = 0;
+    for (int candidate = 1; candidate <= level.Goal; candidate++)
+    {
+        int lights = level.InitialLights;
+        for (int panel = 0; panel < level.SwitchCount; panel++)
+        {
+            if ((candidate & (1 << panel)) != 0)
+                lights ^= level.Effect(panel);
+        }
+        if (lights == level.Goal)
+        {
+            solution = candidate;
+            break;
+        }
+    }
+    Check(solution != 0, $"Level {number} has a valid switch solution");
+
+    for (int panel = 0; panel < level.SwitchCount; panel++)
+    {
+        if ((solution & (1 << panel)) == 0)
+            continue;
+        Route(level.SwitchPosition(panel));
+        int previousLights = game.Lights;
+        game.Activate();
+        Check(game.Lights == (previousLights ^ level.Effect(panel)), $"Level {number} panel {(char)('A' + panel)} has the displayed effect");
+    }
+
+    Check(game.SecurityOpen && game.Lights == level.Goal, $"Level {number} opens security after all lights turn on");
+    Route(game.CellPosition(0));
+    Route(game.CellPosition(1));
+    Route(game.CellPosition(2));
+    Route(Delivery.Relay);
+    game.Activate();
+    Check(game.GateOpen && game.CollectedCount == 3, $"Level {number} powers the relay");
+    Route(new Vector2(710, 260));
+    Check(game.Complete, $"Level {number} is playable from spawn to exit");
+}
+
+void Route(Vector2 target)
+{
+    int currentZone = Zone(game.Position.X);
+    int targetZone = Zone(target.X);
+    float[] crossings = { 240, 369, 532 };
+    float[] lanes = { 391, 150, 260 };
+    while (currentZone != targetZone)
+    {
+        int direction = Math.Sign(targetZone - currentZone);
+        int crossing = direction > 0 ? currentZone : currentZone - 1;
+        float boundary = crossings[crossing];
+        float lane = lanes[crossing];
+        Walk(new Vector2(game.Position.X, lane));
+        Walk(new Vector2(boundary + 32 * direction, lane));
+        currentZone += direction;
+    }
+    Walk(target);
+}
+
+int Zone(float x) => x < 240 ? 0 : x < 369 ? 1 : x < 532 ? 2 : 3;
+
+for (int number = 11; number <= OutpostLevel.Count; number++)
+{
+    game = new Delivery(number);
+    var level = game.Level;
+    Check(level.Twin && !game.RemoteOpen(0) && !game.RemoteOpen(1), $"Level {number}: two sealed chambers");
+    Vector2 otherStart = game.RobotPosition(1);
+    for (int i = 0; i < 15; i++)
+        game.Move(Vector2.UnitY, 0.05f);
+    Check(game.Position.Y <= 238 && game.RobotPosition(1) == otherStart, $"Level {number}: partition blocks crossover");
+
+    Walk(level.SwitchPosition(0));
+    game.Activate();
+    Check(game.RemoteOpen(1) && !game.RemoteOpen(0), $"Level {number}: Atlas opens Ember's door");
+    var atlasPosition = game.Position;
+    game.SwitchRobot();
+    Check(game.Position == otherStart && game.RobotPosition(0) == atlasPosition, $"Level {number}: robot switch preserves position");
+    Walk(level.SwitchPosition(1));
+    game.Activate();
+    Check(game.RemoteOpen(0), $"Level {number}: Ember opens Atlas's door");
+
+    if (level.Hurdles.Length > 0)
+    {
+        game.SwitchRobot();
+        Walk(new Vector2(193, game.Position.Y));
+        game.Move(Vector2.UnitX, 0.05f);
+        Check(game.Position.X <= 194, $"Level {number}: upper rail blocks a grounded robot");
+    }
+
+    for (int panel = 2; panel < level.SwitchCount; panel++)
+    {
+        Select(panel % 2);
+        AcrossChamber(level.SwitchPosition(panel));
+        game.Activate();
+    }
+    Check(game.SecurityOpen && game.Lights == level.Goal, $"Level {number}: all linked lights unlock the vault");
+
+    for (int cell = 0; cell < game.TotalCells; cell++)
+    {
+        Vector2 position = game.CellPosition(cell);
+        Select(position.Y < 260 ? 0 : 1);
+        AcrossChamber(position);
+    }
+    Check(game.CollectedCount == 3, $"Level {number}: recover cells from both rooms");
+
+    Select(0);
+    AcrossChamber(game.RelayPoint);
+    game.Activate();
+    Check(game.GateOpen, $"Level {number}: Atlas powers the exit");
+    AcrossChamber(new Vector2(710, 235));
+    Check(game.Complete, $"Level {number}: campaign puzzle clears");
+}
+
+void Select(int robot)
+{
+    if (game.ActiveRobot != robot)
+        game.SwitchRobot();
+}
+
+void AcrossChamber(Vector2 target)
+{
+    float currentY = game.Position.Y;
+    foreach (Barrier hurdle in game.Level.Hurdles)
+    {
+        if (currentY < hurdle.Y || currentY > hurdle.Y + hurdle.Height)
+            continue;
+        bool east = game.Position.X <= hurdle.X - 13 && target.X >= hurdle.X + hurdle.Width + 13;
+        bool west = game.Position.X >= hurdle.X + hurdle.Width + 13 && target.X <= hurdle.X - 13;
+        if (!east && !west)
+            continue;
+        float low = hurdle.X - 14;
+        float high = hurdle.X + hurdle.Width + 14;
+        Walk(new Vector2(east ? low : high, currentY));
+        game.Jump();
+        for (int step = 0; step < 3; step++)
+            game.Move(Vector2.Zero, 0.05f);
+        Walk(new Vector2(east ? high : low, currentY));
+        for (int step = 0; step < 18; step++)
+            game.Move(Vector2.Zero, 0.05f);
+    }
+
+    // Align with the main gate before crossing it.
+    if (target.X >= 675)
+        Walk(new Vector2(game.Position.X, target.Y));
+    Walk(target);
+}

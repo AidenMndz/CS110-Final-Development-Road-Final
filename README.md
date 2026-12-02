@@ -1,22 +1,29 @@
 # Relay Outpost
 
-Collect three power cells, restore the relay, and deliver the cargo through the exit. This Unity and C# project continues the Relay Outpost prototype from CS110 Action 12A.
+Relay Outpost is a 20-level escape-room puzzle game for Unity 6.6 (6000.6.11f1). Collect three power cells, restore the relay, and reach the exit. Level 11 introduces Atlas and Ember, two robots in sealed chambers. Their panels open routes for each other and toggle shared lights. Later levels combine linked panels, tighter routes, and low rails.
 
-## Open and play
+## Play
 
-1. Extract the ZIP. In Unity Hub, select Add project from disk and choose the Relay-Outpost-Unity folder.
-2. Open with your installed Unity 6 editor. If Hub asks you to select an editor or upgrade the project, select your Unity 6 installation.
-3. Open Assets/Outpost.unity. Press Play and click inside the Game view.
-4. Move with the arrow keys. Walk over the three power cells. Press E near the relay. Walk through the opened gate and reach the exit. Press R to replay or H to toggle the range indicator.
+Open this folder in Unity Hub. Open `Assets/Outpost.unity` and press Play.
 
-The game reads Unity's legacy keyboard input. If Unity reports an input backend error, select Input Manager (Old) or Both in Project Settings → Player → Active Input Handling and restart the editor.
+| Control | Action |
+| --- | --- |
+| Arrow keys | Move |
+| E | Interact with a nearby panel or relay |
+| Tab | Switch robots on Levels 11–20 |
+| Space | Jump over low rails |
+| C | Toggle overhead planning view and third-person camera |
+| H or Hint button | Show or hide a hint |
+| Enter | Advance after clearing a level |
+| R | Restart the current level or replay after completing Level 20 |
 
-## How it works
+A panel label such as `A → A C` means panel A toggles lights A and C. Light every panel to unlock the shared vault. On two-robot levels, Atlas powers the exit after both chambers have yielded their cells.
 
-Delivery.cs stores the cell positions in an array and tracks each pickup in a Boolean array. Its movement method clamps the courier to the map, checks the wall and gate, and updates the mission state. RelayOutpost.cs reads the keys and draws the map, range indicator, and status.
+## Project files
 
-## Verify
+- `Delivery.cs` handles movement, jumps, panel state, pickups, progression rules, and hints.
+- `OutpostLevel.cs` defines the 20 sectors, layouts, and switch effects.
+- `OutpostFacility.cs` builds and updates the 3D facility and robot models.
+- `RelayOutpost.cs` handles input, camera, HUD, and campaign transitions.
 
-Run `dotnet run --project Checks/Checks.csproj` with the .NET 10 SDK to check the C# gameplay rules. The checks cover range, missing cells, repeated pickups, the closed gate, relay activation, exit completion, and replay.
-
-In Unity, press E from spawn. Move to the relay before picking up the cells and press E again. Collect the cells, activate the relay, and cross the gate. Press R and confirm the counter returns to zero. This playthrough checks the scene and controls alongside the gameplay rules.
+Run `dotnet run --project Checks/Checks.csproj` with the .NET 10 SDK to verify the gameplay model. The checks solve all 20 levels and exercise blocked doors, partition collision, robot switching, panel effects, jumping, and exit conditions.
