@@ -203,3 +203,20 @@ void AcrossChamber(Vector2 target)
         Walk(new Vector2(game.Position.X, target.Y));
     Walk(target);
 }
+
+game = new Delivery(12);
+Vector2 atlasStart = game.RobotPosition(0);
+Vector2 emberStart = game.RobotPosition(1);
+game.ToggleMirror();
+game.Move(new Vector2(0.6f, -0.8f), 0.05f);
+Vector2 atlasMoved = game.RobotPosition(0) - atlasStart;
+Vector2 emberMoved = game.RobotPosition(1) - emberStart;
+Check(Math.Abs(atlasMoved.X - emberMoved.X) < 0.001f && Math.Abs(atlasMoved.Y + emberMoved.Y) < 0.001f,
+    "Mirror reflects movement across the partition");
+game.Jump();
+game.Move(Vector2.Zero, 0.05f);
+Check(game.RobotHeight(0) > 0 && game.RobotHeight(1) > 0, "Mirror sends the jump command to both robots");
+game.ToggleMirror();
+emberStart = game.RobotPosition(1);
+game.Move(Vector2.UnitX, 0.05f);
+Check(game.RobotPosition(1) == emberStart, "Mirror off stops steering the inactive robot");

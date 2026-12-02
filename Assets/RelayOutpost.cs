@@ -4,7 +4,14 @@ using Vector2 = System.Numerics.Vector2;
 public sealed class RelayOutpost : MonoBehaviour
 {
     private Delivery delivery = new Delivery();
-    private bool closeView;
+    private bool closeView = true;
+    private bool menu = true;
+    private bool workshop;
+    private int editingRobot;
+    private float heading;
+    private Vector2 movement;
+    private EscapeBotProfile profile;
+    private Texture2D wheel;
     private bool showHint;
     private Rect hintButton = new Rect(664, 91, 112, 25);
     private GUIStyle titleStyle;
@@ -26,24 +33,47 @@ public sealed class RelayOutpost : MonoBehaviour
     {
         view = GetComponent<Camera>();
         Application.targetFrameRate = 60;
-        facility = new OutpostFacility(view);
+        profile = new EscapeBotProfile();
+        facility = new OutpostFacility(view, profile);
+        wheel = MakeWheel();
         facility.Update(delivery);
     }
 
     private void OnDestroy()
     {
         facility?.Dispose();
+        if (wheel != null) Destroy(wheel);
     }
 
     private void Update()
     {
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            menu = !menu;
+            workshop = false;
+            movement = Vector2.Zero;
+        }
+        if (menu)
+        {
+            facility.Update(delivery);
+            PositionCamera();
+            return;
+        }
+
+        if (delivery.Complete)
+            profile.Clear(delivery.Level.Number);
         if (delivery.Complete && delivery.Level.Number < OutpostLevel.Count && Input.GetKeyDown(KeyCode.Return))
+        {
             delivery = new Delivery(delivery.Level.Number + 1);
+            movement = Vector2.Zero;
+            showHint = false;
+        }
 
         if (Input.GetKeyDown(KeyCode.R))
         {
             delivery = new Delivery(delivery.Complete && delivery.Level.Number == OutpostLevel.Count ? 1 : delivery.Level.Number);
             showHint = false;
+            movement = Vector2.Zero;
         }
 
         if (Input.GetKeyDown(KeyCode.H))
@@ -52,16 +82,30 @@ public sealed class RelayOutpost : MonoBehaviour
             closeView = !closeView;
         if (Input.GetKeyDown(KeyCode.Tab))
             delivery.SwitchRobot();
+        if (Input.GetKeyDown(KeyCode.M))
+            delivery.ToggleMirror();
         if (Input.GetKeyDown(KeyCode.Space))
             delivery.Jump();
 
-        float horizontal = Axis(KeyCode.LeftArrow, KeyCode.RightArrow);
-        float vertical = Axis(KeyCode.UpArrow, KeyCode.DownArrow);
-        delivery.Move(new Vector2(horizontal, vertical), Mathf.Min(Time.deltaTime, 0.05f));
+        if (closeView)
+            heading += Axis(KeyCode.Q, KeyCode.E) * 105 * Time.deltaTime;
+        float yaw = closeView ? heading * Mathf.Deg2Rad : 0;
+        float horizontal = Axis(KeyCode.A, KeyCode.D);
+        float vertical = Axis(KeyCode.W, KeyCode.S);
+        var target = new Vector2(horizontal * Mathf.Cos(yaw) - vertical * Mathf.Sin(yaw),
+            horizontal * Mathf.Sin(yaw) + vertical * Mathf.Cos(yaw));
+        if (target.LengthSquared() > 1)
+            target = Vector2.Normalize(target);
+        movement = Vector2.Lerp(movement, target, 1 - Mathf.Exp(-22 * Time.deltaTime));
+        if (movement.LengthSquared() < 0.0004f)
+            movement = Vector2.Zero;
+        delivery.Move(movement, Time.deltaTime);
 
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.F))
             delivery.Activate();
 
+        if (delivery.Complete)
+            profile.Clear(delivery.Level.Number);
         facility.Update(delivery);
         PositionCamera();
     }
@@ -72,9 +116,10 @@ public sealed class RelayOutpost : MonoBehaviour
         if (closeView)
         {
             Vector3 player = OutpostFacility.At(delivery.Position, delivery.RobotHeight(delivery.ActiveRobot));
-            Vector3 target = player + new Vector3(0, 3.0f, -4.0f);
+            Vector3 forward = Quaternion.Euler(0, heading, 0) * Vector3.forward;
+            Vector3 target = player - forward * 3.4f + Vector3.up * 2.4f;
             view.transform.position = Vector3.Lerp(view.transform.position, target, 1 - Mathf.Exp(-Time.deltaTime * 12));
-            view.transform.LookAt(player + new Vector3(0, 0.45f, 1.1f));
+            view.transform.LookAt(player + forward * 0.8f + Vector3.up * 0.42f);
             view.fieldOfView = 62;
             return;
         }
@@ -100,6 +145,13 @@ public sealed class RelayOutpost : MonoBehaviour
         Matrix4x4 previousMatrix = GUI.matrix;
         GUI.matrix = Matrix4x4.TRS(uiOffset, Quaternion.identity, new Vector3(uiScale, uiScale, 1));
 
+        if (menu)
+        {
+            DrawMenu();
+            GUI.matrix = previousMatrix;
+            return;
+        }
+
         if (Event.current.type == EventType.Repaint)
         {
             DrawWorldLabels();
@@ -114,7 +166,7 @@ public sealed class RelayOutpost : MonoBehaviour
 
     private void DrawWorldLabels()
     {
-        WorldLabel(delivery.RelayPoint, 0.6f, delivery.InRange ? "E  Relay" : "RELAY", delivery.GateOpen ? Teal : Amber);
+        WorldLabel(delivery.RelayPoint, 0.6f, delivery.InRange ? "F  Relay" : "RELAY", delivery.GateOpen ? Teal : Amber);
         WorldLabel(new Vector2(714, 258), 0.3f, delivery.GateOpen ? "EXIT OPEN" : "EXIT LOCKED", delivery.GateOpen ? Teal : Amber);
 
         for (int index = 0; index < delivery.Level.SwitchCount; index++)
@@ -123,7 +175,7 @@ public sealed class RelayOutpost : MonoBehaviour
             bool on = (delivery.Lights & (1 << index)) != 0;
             bool nearby = Vector2.DistanceSquared(delivery.Position, point) <= Delivery.SwitchRange * Delivery.SwitchRange;
             int effect = delivery.Level.Effect(index);
-            string label = (nearby ? "E  " : "") + (char)('A' + index) + "  →";
+            string label = (nearby ? "F  " : "") + (char)('A' + index) + "  →";
             for (int light = 0; light < delivery.Level.SwitchCount; light++)
             {
                 if ((effect & (1 << light)) != 0)
@@ -148,20 +200,23 @@ public sealed class RelayOutpost : MonoBehaviour
     private void DrawInterface()
     {
         Fill(24, 21, 4, 76, Teal);
-        GUI.Label(new Rect(40, 14, 400, 40), "Relay Outpost", titleStyle);
+        GUI.Label(new Rect(40, 14, 400, 40), "EscapeBot²", titleStyle);
         GUI.Label(new Rect(41, 48, 540, 24),
             $"LEVEL {delivery.Level.Number:00} / {OutpostLevel.Count}   {delivery.Level.Name}", textStyle);
-        string robot = delivery.ActiveRobot == 0 ? "ATLAS" : "EMBER";
-        string controls = "Arrows  Move    E  Interact    Space  Jump    C  Camera    R  Restart";
-        GUI.Label(new Rect(41, 73, 610, 24), controls, textStyle);
+        Frame(24, 76, 452, delivery.Level.Twin ? 52 : 34, Panel, Steel);
+        GUI.Label(new Rect(33, 78, 436, 19), "WASD Move   Q/E Orbit   F Use   Space Jump   C View", detailStyle);
         if (delivery.Level.Twin)
-            GUI.Label(new Rect(41, 99, 320, 23), $"TAB  Switch robot    •    {robot} active", textStyle);
+        {
+            string robot = delivery.ActiveRobot == 0 ? "ATLAS" : "EMBER";
+            GUI.Label(new Rect(33, 96, 436, 20), $"Tab Swap   M Mirror {(delivery.Mirror ? "ON" : "OFF")}   •   {robot}", detailStyle);
+        }
 
         Frame(593, 20, 183, 65, Panel, Steel);
         GUI.Label(new Rect(593, 22, 183, 22), $"POWER CELLS   {delivery.CollectedCount} / {delivery.TotalCells}", detailStyle);
         for (int index = 0; index < delivery.TotalCells; index++)
             Frame(608 + index * 51, 53, 44, 12, index < delivery.CollectedCount ? Amber : Night, Steel);
 
+        GUI.Label(new Rect(597, 75, 177, 17), "R Restart   Esc Menu", detailStyle);
         Frame(24, 432, 752, 32, Panel, delivery.Complete ? Teal : Steel);
         GUI.Label(new Rect(36, 434, 728, 27), showHint ? delivery.Hint() : delivery.Status, textStyle);
 
@@ -171,8 +226,105 @@ public sealed class RelayOutpost : MonoBehaviour
             Frame(233, 207, 334, 105, Panel, Teal);
             bool campaignComplete = delivery.Level.Number == OutpostLevel.Count;
             GUI.Label(new Rect(233, 224, 334, 32), campaignComplete ? "ALL DELIVERIES COMPLETE" : "SECTOR CLEAR", markerStyle);
-            GUI.Label(new Rect(233, 263, 334, 24), campaignComplete ? "Press R to replay the campaign" : "Press Enter for the next level", detailStyle);
+            string reward = delivery.Level.Number % 3 == 1 ? "Hat" : delivery.Level.Number % 3 == 2 ? "Face" : "Mustache";
+            GUI.Label(new Rect(233, 256, 334, 22), $"{reward} style {(delivery.Level.Number + 2) / 3} available in Workshop", detailStyle);
+            GUI.Label(new Rect(233, 280, 334, 22), campaignComplete ? "Press R to replay the campaign" : "Press Enter for the next level", detailStyle);
         }
+    }
+
+    private void DrawMenu()
+    {
+        Fill(0, 0, 800, 480, new Color(0.03f, 0.07f, 0.11f, 0.89f));
+        Frame(71, 43, 658, 391, Panel, Steel);
+        GUI.Label(new Rect(105, 66, 440, 42), "EscapeBot²", titleStyle);
+
+        if (!workshop)
+        {
+            GUI.Label(new Rect(105, 122, 480, 28), $"{profile.Cleared} of {OutpostLevel.Count} sectors cleared", textStyle);
+            if (GUI.Button(new Rect(105, 169, 171, 37), "Resume"))
+                menu = false;
+            if (GUI.Button(new Rect(289, 169, 171, 37), "Robot Workshop"))
+                workshop = true;
+
+            GUI.Label(new Rect(105, 231, 260, 28), "Select a sector", textStyle);
+            for (int index = 0; index < OutpostLevel.Count; index++)
+            {
+                GUI.enabled = index <= profile.Cleared;
+                if (GUI.Button(new Rect(105 + index % 10 * 53, 269 + index / 10 * 49, 46, 36), (index + 1).ToString()))
+                    BeginSector(index + 1);
+            }
+            GUI.enabled = true;
+            GUI.Label(new Rect(105, 376, 560, 29), "Clear each sector to unlock a hat, face, or mustache.", textStyle);
+            return;
+        }
+
+        if (GUI.Button(new Rect(561, 74, 130, 29), "Back"))
+            workshop = false;
+        if (GUI.Button(new Rect(105, 118, 95, 27), editingRobot == 0 ? "Atlas selected" : "Atlas"))
+            editingRobot = 0;
+        if (GUI.Button(new Rect(206, 118, 95, 27), editingRobot == 1 ? "Ember selected" : "Ember"))
+            editingRobot = 1;
+
+        var colorRect = new Rect(112, 160, 199, 199);
+        GUI.DrawTexture(colorRect, wheel);
+        if (GUI.Button(colorRect, GUIContent.none, GUIStyle.none))
+        {
+            float x = (Input.mousePosition.x - uiOffset.x) / uiScale - colorRect.center.x;
+            float y = (Screen.height - Input.mousePosition.y - uiOffset.y) / uiScale - colorRect.center.y;
+            var point = new UnityEngine.Vector2(x, y) / (colorRect.width / 2);
+            if (point.magnitude <= 1)
+            {
+                profile.Hue[editingRobot] = Mathf.Repeat(Mathf.Atan2(-point.y, point.x) / (2 * Mathf.PI), 1);
+                profile.Saturation[editingRobot] = point.magnitude;
+                profile.Save(editingRobot);
+            }
+        }
+
+        Fill(331, 165, 36, 36, profile.Paint(editingRobot));
+        GUI.Label(new Rect(378, 167, 270, 28), "Paint preview", textStyle);
+        string[] categories = { "Hat", "Face", "Mustache" };
+        for (int slot = 0; slot < categories.Length; slot++)
+        {
+            int style = profile.Styles[editingRobot, slot];
+            int count = profile.Options(slot);
+            string choice = style == 0 ? "Default" : $"Style {style}";
+            float y = 224 + slot * 49;
+            GUI.Label(new Rect(331, y, 185, 28), $"{categories[slot]}   {choice}", textStyle);
+            GUI.enabled = count > 0;
+            if (GUI.Button(new Rect(526, y, 146, 29), count == 0 ? "Locked" : "Next style"))
+            {
+                profile.Styles[editingRobot, slot] = (style + 1) % (count + 1);
+                profile.Save(editingRobot);
+            }
+            GUI.enabled = true;
+        }
+    }
+
+    private void BeginSector(int level)
+    {
+        delivery = new Delivery(level);
+        movement = Vector2.Zero;
+        heading = 0;
+        showHint = false;
+        menu = false;
+    }
+
+    private static Texture2D MakeWheel()
+    {
+        const int diameter = 128;
+        var texture = new Texture2D(diameter, diameter, TextureFormat.RGBA32, false);
+        for (int y = 0; y < diameter; y++)
+        for (int x = 0; x < diameter; x++)
+        {
+            float dx = (2f * x + 1) / diameter - 1;
+            float dy = (2f * y + 1) / diameter - 1;
+            float saturation = Mathf.Sqrt(dx * dx + dy * dy);
+            var color = saturation > 1 ? Color.clear :
+                Color.HSVToRGB(Mathf.Repeat(Mathf.Atan2(dy, dx) / (2 * Mathf.PI), 1), saturation, 0.92f);
+            texture.SetPixel(x, y, color);
+        }
+        texture.Apply(false, true);
+        return texture;
     }
 
     private static void Frame(float x, float y, float width, float height, Color body, Color edge)

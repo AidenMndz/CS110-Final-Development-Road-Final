@@ -12,6 +12,16 @@ public sealed class Delivery
     private readonly float[] heights = new float[2];
     private readonly float[] verticalSpeeds = new float[2];
 
+    public bool Mirror { get; private set; }
+    public void ToggleMirror()
+    {
+        if (Level.Twin && !Complete)
+        {
+            Mirror = !Mirror;
+            Status = Mirror ? "Mirror on. Both robots move across their own chambers." : "Mirror off. Only the active robot moves.";
+        }
+    }
+
     public int ActiveRobot { get; private set; }
     public Vector2 RobotPosition(int robot) => robots[robot];
     public float RobotHeight(int robot) => heights[robot];
@@ -55,8 +65,13 @@ public sealed class Delivery
 
     public void Jump()
     {
-        if (!Complete && heights[ActiveRobot] == 0 && verticalSpeeds[ActiveRobot] == 0)
-            verticalSpeeds[ActiveRobot] = 4.8f;
+        if (Complete)
+            return;
+        for (int robot = 0; robot < robots.Length; robot++)
+        {
+            if ((robot == ActiveRobot || Mirror) && heights[robot] == 0 && verticalSpeeds[robot] == 0)
+                verticalSpeeds[robot] = 4.8f;
+        }
     }
 
     public void Move(Vector2 direction, float seconds)
@@ -76,16 +91,24 @@ public sealed class Delivery
         if (direction.LengthSquared() > 1f)
             direction = Vector2.Normalize(direction);
 
-        Vector2 target = Position + direction * (240f * seconds);
+        MoveRobot(ActiveRobot, direction, seconds);
+        if (Mirror && !Complete)
+            MoveRobot(1 - ActiveRobot, new Vector2(direction.X, -direction.Y), seconds);
+    }
+
+    private void MoveRobot(int robot, Vector2 direction, float seconds)
+    {
+        Vector2 position = robots[robot];
+        Vector2 target = position + direction * (240f * seconds);
         target = Vector2.Clamp(target, new Vector2(37, 125), new Vector2(763, 407));
         // Check both axes separately so the courier slides along the barrier.
-        float x = Blocked(target.X, Position.Y) ? Position.X : target.X;
-        float y = Blocked(x, target.Y) ? Position.Y : target.Y;
-        robots[ActiveRobot] = new Vector2(x, y);
+        float x = Blocked(robot, target.X, position.Y) ? position.X : target.X;
+        float y = Blocked(robot, x, target.Y) ? position.Y : target.Y;
+        robots[robot] = new Vector2(x, y);
 
         for (int index = 0; index < TotalCells; index++)
         {
-            if (collected[index] || (Level.Twin && (CellPosition(index).Y > 260 ? 1 : 0) != ActiveRobot) || Vector2.DistanceSquared(Position, CellPosition(index)) > 24f * 24f)
+            if (collected[index] || (Level.Twin && (CellPosition(index).Y > 260 ? 1 : 0) != robot) || Vector2.DistanceSquared(robots[robot], CellPosition(index)) > 24f * 24f)
                 continue;
 
             collected[index] = true;
@@ -95,7 +118,7 @@ public sealed class Delivery
                 : $"Power cells collected: {CollectedCount} / {TotalCells}.";
         }
 
-        if (GateOpen && ActiveRobot == 0 && x >= 675 && x <= 754 && y >= 230 && y <= 287)
+        if (GateOpen && robot == 0 && x >= 675 && x <= 754 && y >= 230 && y <= 287)
         {
             Complete = true;
             Status = Level.Number == OutpostLevel.Count
@@ -174,7 +197,7 @@ public sealed class Delivery
         return GateOpen ? "Take Atlas through the final gate to the exit." : "Bring Atlas to the relay and press E.";
     }
 
-    private bool Blocked(float x, float y)
+    private bool Blocked(int robot, float x, float y)
     {
         const float radius = 13f;
         for (int index = 0; index < Level.RemoteDoors.Length; index++)
@@ -185,7 +208,7 @@ public sealed class Delivery
 
         foreach (Barrier hurdle in Level.Hurdles)
         {
-            if (heights[ActiveRobot] < 0.30f && hurdle.Blocks(x, y, radius))
+            if (heights[robot] < 0.30f && hurdle.Blocks(x, y, radius))
                 return true;
         }
 

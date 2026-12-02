@@ -7,6 +7,13 @@ internal sealed class OutpostFacility
     private readonly Material floor, seam, metal, pale, dark, cyan, amber;
     private Transform sector;
     private Transform[] couriers;
+    private Transform[,] wheels;
+    private Transform[,] cosmetics;
+    private Vector3[] lastPosition;
+    private float[] wheelAngle;
+    private readonly EscapeBotProfile profile;
+    private readonly Material[] paint = new Material[2];
+    private readonly Texture2D plateTexture;
     private Transform[] remoteDoors;
     private Transform relayLamp;
     private Transform exitLamp;
@@ -16,8 +23,9 @@ internal sealed class OutpostFacility
     private Transform[] switches;
     private int level;
 
-    public OutpostFacility(Camera camera)
+    public OutpostFacility(Camera camera, EscapeBotProfile profile)
     {
+        this.profile = profile;
         root = new GameObject("Relay Outpost Facility").transform;
         floor = Surface(new Color32(32, 49, 68, 255));
         seam = Surface(new Color32(71, 95, 120, 255));
@@ -26,6 +34,13 @@ internal sealed class OutpostFacility
         dark = Surface(new Color32(13, 25, 43, 255));
         cyan = Surface(new Color32(81, 239, 237, 255), true);
         amber = Surface(new Color32(255, 179, 74, 255), true);
+
+        plateTexture = MakePlate();
+        floor.mainTexture = plateTexture;
+        floor.mainTextureScale = new UnityEngine.Vector2(15, 6);
+        metal.mainTexture = plateTexture;
+        for (int robot = 0; robot < 2; robot++)
+            paint[robot] = Surface(profile.Paint(robot));
 
         camera.enabled = true;
         camera.rect = new Rect(0, 0, 1, 1);
@@ -55,7 +70,33 @@ internal sealed class OutpostFacility
             Build(game);
 
         for (int robot = 0; robot < couriers.Length; robot++)
-            couriers[robot].position = At(game.RobotPosition(robot), game.RobotHeight(robot));
+        {
+            Transform courier = couriers[robot];
+            Vector3 position = At(game.RobotPosition(robot), game.RobotHeight(robot));
+            Vector3 travel = position - lastPosition[robot];
+            travel.y = 0;
+            if (travel.sqrMagnitude > 0.000001f && travel.sqrMagnitude < 0.2f)
+            {
+                Quaternion desired = Quaternion.LookRotation(travel);
+                courier.rotation = Quaternion.RotateTowards(courier.rotation, desired, 540 * Time.deltaTime);
+                wheelAngle[robot] += travel.magnitude * 410;
+            }
+            courier.position = position;
+            lastPosition[robot] = position;
+            paint[robot].color = profile.Paint(robot);
+            for (int side = 0; side < 2; side++)
+                wheels[robot, side].localRotation = Quaternion.Euler(wheelAngle[robot], 0, 90);
+            for (int slot = 0; slot < 3; slot++)
+            {
+                int style = profile.Styles[robot, slot];
+                Transform item = cosmetics[robot, slot];
+                item.gameObject.SetActive(style > 0);
+                item.localScale = new Vector3(1 + 0.10f * (style % 3), 1 + 0.14f * (style / 2), 1);
+                Material tone = style % 3 == 1 ? cyan : style % 3 == 2 ? amber : pale;
+                foreach (Transform child in item)
+                    SetColor(child, slot == 2 && style % 3 == 1 ? dark : tone);
+            }
+        }
         for (int door = 0; door < remoteDoors.Length; door++)
             remoteDoors[door].gameObject.SetActive(!game.RemoteOpen(door));
         SetColor(relayLamp, game.GateOpen ? cyan : amber);
@@ -78,6 +119,8 @@ internal sealed class OutpostFacility
     public void Dispose()
     {
         Object.Destroy(root.gameObject);
+        Object.Destroy(plateTexture);
+        foreach (Material material in paint) Object.Destroy(material);
         foreach (Material material in new[] { floor, seam, metal, pale, dark, cyan, amber })
             Object.Destroy(material);
     }
@@ -95,9 +138,9 @@ internal sealed class OutpostFacility
         securityDoor = null;
 
         Cube(sector, At(new Vector2(400, 265), -0.25f), new Vector3(15.1f, 0.45f, 6.3f), floor);
-        for (int x = 40; x < 775; x += 40)
+        for (int x = 40; x < 775; x += 80)
             Cube(sector, At(new Vector2(x, 265), -0.018f), new Vector3(0.025f, 0.02f, 6.2f), seam);
-        for (int y = 125; y < 421; y += 40)
+        for (int y = 125; y < 421; y += 80)
             Cube(sector, At(new Vector2(400, y), -0.018f), new Vector3(15f, 0.02f, 0.025f), seam);
 
         Cube(sector, At(new Vector2(400, 110), 0.12f), new Vector3(15.1f, 0.24f, 0.14f), cyan);
@@ -132,18 +175,49 @@ internal sealed class OutpostFacility
         relayLamp = Cube(sector, At(game.RelayPoint, 0.44f), new Vector3(0.52f, 0.12f, 0.49f), amber);
 
         couriers = new Transform[game.Level.Twin ? 2 : 1];
+        wheels = new Transform[couriers.Length, 2];
+        cosmetics = new Transform[couriers.Length, 3];
+        lastPosition = new Vector3[couriers.Length];
+        wheelAngle = new float[couriers.Length];
         for (int robot = 0; robot < couriers.Length; robot++)
         {
             Material trim = robot == 0 ? cyan : amber;
             Transform courier = new GameObject(robot == 0 ? "Atlas" : "Ember").transform;
             courier.SetParent(sector, false);
             couriers[robot] = courier;
-            Shape(PrimitiveType.Sphere, courier, new Vector3(0, 0.26f, 0), new Vector3(0.52f, 0.44f, 0.42f), pale);
+            lastPosition[robot] = At(game.RobotPosition(robot), 0);
+            Shape(PrimitiveType.Sphere, courier, new Vector3(0, 0.26f, 0), new Vector3(0.52f, 0.44f, 0.42f), paint[robot]);
             Shape(PrimitiveType.Sphere, courier, new Vector3(0, 0.50f, 0.025f), new Vector3(0.42f, 0.33f, 0.36f), dark);
-            Shape(PrimitiveType.Sphere, courier, new Vector3(0, 0.53f, -0.13f), new Vector3(0.29f, 0.12f, 0.10f), trim);
-            Shape(PrimitiveType.Capsule, courier, new Vector3(-0.23f, 0.18f, 0), new Vector3(0.13f, 0.16f, 0.13f), dark);
-            Shape(PrimitiveType.Capsule, courier, new Vector3(0.23f, 0.18f, 0), new Vector3(0.13f, 0.16f, 0.13f), dark);
-            Cube(courier, new Vector3(0, 0.22f, 0.22f), new Vector3(0.24f, 0.16f, 0.12f), trim);
+            Shape(PrimitiveType.Sphere, courier, new Vector3(0, 0.53f, 0.17f), new Vector3(0.29f, 0.12f, 0.10f), trim);
+            for (int side = 0; side < 2; side++)
+            {
+                Transform axle = new GameObject("Wheel").transform;
+                axle.SetParent(courier, false);
+                axle.localPosition = new Vector3(side == 0 ? -0.25f : 0.25f, 0.15f, 0);
+                wheels[robot, side] = axle;
+                Shape(PrimitiveType.Cylinder, axle, axle.position, new Vector3(0.30f, 0.065f, 0.30f), dark);
+                Cube(axle, axle.position + Vector3.forward * 0.08f, new Vector3(0.08f, 0.14f, 0.055f), trim);
+            }
+
+            Cube(courier, new Vector3(0, 0.22f, -0.22f), new Vector3(0.24f, 0.16f, 0.12f), trim);
+            for (int slot = 0; slot < 3; slot++)
+            {
+                Transform item = new GameObject("Accessory " + slot).transform;
+                item.SetParent(courier, false);
+                cosmetics[robot, slot] = item;
+                if (slot == 0)
+                {
+                    Shape(PrimitiveType.Cylinder, item, new Vector3(0, 0.66f, 0.02f), new Vector3(0.31f, 0.025f, 0.31f), cyan);
+                    Shape(PrimitiveType.Sphere, item, new Vector3(0, 0.71f, 0.02f), new Vector3(0.23f, 0.17f, 0.23f), cyan);
+                }
+                else
+                {
+                    float y = slot == 1 ? 0.55f : 0.44f;
+                    float width = slot == 1 ? 0.07f : 0.15f;
+                    Shape(PrimitiveType.Sphere, item, new Vector3(-0.065f, y, 0.22f), new Vector3(width, 0.055f, 0.05f), cyan);
+                    Shape(PrimitiveType.Sphere, item, new Vector3(0.065f, y, 0.22f), new Vector3(width, 0.055f, 0.05f), cyan);
+                }
+            }
         }
 
         cells = new Transform[game.TotalCells];
@@ -198,6 +272,28 @@ internal sealed class OutpostFacility
         var renderer = item.GetComponent<MeshRenderer>();
         if (renderer.sharedMaterial != material)
             renderer.sharedMaterial = material;
+    }
+
+    private static Texture2D MakePlate()
+    {
+        const int size = 64;
+        var texture = new Texture2D(size, size, TextureFormat.RGB24, true);
+        texture.wrapMode = TextureWrapMode.Repeat;
+        texture.filterMode = FilterMode.Trilinear;
+        texture.anisoLevel = 4;
+        for (int y = 0; y < size; y++)
+        for (int x = 0; x < size; x++)
+        {
+            int edge = Mathf.Min(Mathf.Min(x, size - 1 - x), Mathf.Min(y, size - 1 - y));
+            float noise = Mathf.PerlinNoise(x * 0.31f, y * 0.04f) * 0.14f;
+            float value = edge < 2 ? 0.30f : edge == 2 ? 0.94f : 0.64f + noise;
+            bool bolt = (x < 8 || x >= size - 8) && (y < 8 || y >= size - 8) && edge >= 4 && edge <= 6;
+            if (bolt)
+                value = 0.37f;
+            texture.SetPixel(x, y, new Color(value, value, value));
+        }
+        texture.Apply(true, true);
+        return texture;
     }
 
     private static Material Surface(Color color, bool emissive = false)

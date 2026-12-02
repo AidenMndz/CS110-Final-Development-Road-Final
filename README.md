@@ -1,6 +1,6 @@
-# Relay Outpost
+# EscapeBot²
 
-Relay Outpost is a 20-level escape-room puzzle game for Unity 6.6 (6000.6.11f1). Collect three power cells, restore the relay, and reach the exit. Level 11 introduces Atlas and Ember, two robots in sealed chambers. Their panels open routes for each other and toggle shared lights. Later levels combine linked panels, tighter routes, and low rails.
+EscapeBot² is a 20-level escape-room puzzle game for Unity 6.6 (6000.6.11f1). Collect three power cells, restore the relay, and reach the exit. Level 11 introduces Atlas and Ember, two robots in sealed chambers. Their panels open routes for each other and toggle shared lights. Later levels combine linked panels, tighter routes, and low rails.
 
 ## Play
 
@@ -8,19 +8,25 @@ Open this folder in Unity Hub. Open `Assets/Outpost.unity` and press Play.
 
 | Control | Action |
 | --- | --- |
-| Arrow keys | Move |
-| E | Interact with a nearby panel or relay |
+| WASD | Move relative to the camera |
+| Q / E | Orbit the third-person camera |
+| F | Interact with a nearby panel or relay |
 | Tab | Switch robots on Levels 11–20 |
+| M | Mirror movement and jumps across chambers |
+| Esc | Open or close the main menu |
 | Space | Jump over low rails |
 | C | Toggle overhead planning view and third-person camera |
 | H or Hint button | Show or hide a hint |
 | Enter | Advance after clearing a level |
 | R | Restart the current level or replay after completing Level 20 |
 
+The Robot Workshop saves separate paint colors and cosmetics for Atlas and Ember. Each completed sector unlocks one cosmetic style. You can replay unlocked sectors from the main menu.
+
 A panel label such as `A → A C` means panel A toggles lights A and C. Light every panel to unlock the shared vault. On two-robot levels, Atlas powers the exit after both chambers have yielded their cells.
 
 ## Project files
 
+- `EscapeBotProfile.cs` saves campaign unlocks and both robots' looks locally.
 - `Delivery.cs` handles movement, jumps, panel state, pickups, progression rules, and hints.
 - `OutpostLevel.cs` defines the 20 sectors, layouts, and switch effects.
 - `OutpostFacility.cs` builds and updates the 3D facility and robot models.
