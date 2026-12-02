@@ -20,6 +20,7 @@ public sealed class RelayOutpost : MonoBehaviour
     private GUIStyle detailStyle;
     private OutpostFacility facility;
     private Camera view;
+    private SectorBackdrop backdrop;
     private float uiScale;
     private Vector3 uiOffset;
 
@@ -36,12 +37,14 @@ public sealed class RelayOutpost : MonoBehaviour
         profile = new EscapeBotProfile();
         facility = new OutpostFacility(view, profile);
         wheel = MakeWheel();
+        backdrop = new SectorBackdrop(view);
         facility.Update(delivery);
     }
 
     private void OnDestroy()
     {
         facility?.Dispose();
+        backdrop?.Dispose();
         if (wheel != null) Destroy(wheel);
     }
 
@@ -57,6 +60,7 @@ public sealed class RelayOutpost : MonoBehaviour
         {
             facility.Update(delivery);
             PositionCamera();
+            backdrop.Update(delivery.Level.Number);
             return;
         }
 
@@ -108,6 +112,7 @@ public sealed class RelayOutpost : MonoBehaviour
             profile.Clear(delivery.Level.Number);
         facility.Update(delivery);
         PositionCamera();
+        backdrop.Update(delivery.Level.Number);
     }
 
     private void PositionCamera()

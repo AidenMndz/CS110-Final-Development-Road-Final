@@ -33,3 +33,7 @@ A panel label such as `A → A C` means panel A toggles lights A and C. Light ev
 - `RelayOutpost.cs` handles input, camera, HUD, and campaign transitions.
 
 Run `dotnet run --project Checks/Checks.csproj` with the .NET 10 SDK to verify the gameplay model. The checks solve all 20 levels and exercise blocked doors, partition collision, robot switching, panel effects, jumping, and exit conditions.
+
+## Space backdrops
+
+Levels 1–5 share a blue planet, 6–10 a violet nebula and rose planet, 11–15 a teal ringed planet, and 16–20 a rust-colored giant. The backdrop is visible in both camera modes.
