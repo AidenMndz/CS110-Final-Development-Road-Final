@@ -12,7 +12,9 @@
       "branch",
       "access",
       "tests",
-      "modular"
+      "modular",
+      "settings",
+      "dialogue"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -81,6 +83,18 @@
         "code": "R09",
         "title": "Modular architecture",
         "evidence": "Show a module/class diagram, clear responsibilities and a change made without rewriting unrelated systems."
+      },
+      {
+        "id": "settings",
+        "code": "R04",
+        "title": "Settings that persist",
+        "evidence": "Provide useful settings, validate changes, save them and demonstrate restoration. This must extend beyond the same progress data."
+      },
+      {
+        "id": "dialogue",
+        "code": "R06",
+        "title": "Reusable dialogue or interaction system",
+        "evidence": "Use data-driven interactions in more than one situation; show how new content can be added."
       }
     ],
     "tasks": [],
