@@ -1,0 +1,86 @@
+{
+  "schema": "final-road-work-v1",
+  "payloadVersion": 2,
+  "course": "CS110",
+  "name": "Aiden Mendoza",
+  "work": {
+    "project": "EscapeBot^2",
+    "projectDescription": "EscapeBot^2 is a 3D puzzle game for players who enjoy escape rooms. Players explore a space station, collect power cells, and solve switch puzzles to unlock doors. The first 10 playable levels has one robot three power cells, and an exit. Later there is an additional robot added, and the players switch between them to open routes for each other. For my solo project, im developing the game in Unity with C#, designing the levels, and testing each puzzle from start to finish with the help of ChatGPT.",
+    "path": "explore",
+    "selected": [
+      "save",
+      "access"
+    ],
+    "engine": "Unity / C#",
+    "environmentTest": true,
+    "gitEvidence": "The Relay Outpost scripts compiled against Unity 6.6 and passed 10 automated gameplay checks. The GitHub commit and remote playthrough still need verification.",
+    "ai": "ChatGPT",
+    "aiVerify": "Review the C# scripts, run the automated gameplay checks, and play the delivery from start to finish in Unity.",
+    "notes": "I plan to continue Relay Outpost from Action 12A. My focus is courier movement, tracking the three power cells, opening the relay gate, and testing the delivery and replay states.",
+    "plan": "",
+    "availability": "",
+    "service": "",
+    "supportMode": "closed",
+    "role": "Gameplay developer, testing, and documentation",
+    "board": {
+      "nodes": [],
+      "edges": [],
+      "strokes": []
+    },
+    "huddle": {
+      "stage": 0,
+      "returned": false,
+      "goal": "",
+      "personal": "",
+      "questions": ""
+    },
+    "evidence": {},
+    "dailyDraft": {
+      "meeting": "",
+      "worked": "",
+      "next": "",
+      "blocker": "",
+      "evidence": ""
+    },
+    "requirements": [
+      {
+        "id": "core",
+        "code": "R01",
+        "title": "Working project foundation",
+        "evidence": "Working source and build (60); authored program logic (35); meaningful tests (20); run guide and evidence map (20); individual explanation (15)."
+      },
+      {
+        "id": "save",
+        "code": "R02",
+        "title": "Save and restore progress",
+        "evidence": "Save meaningful state; close and reopen the program; demonstrate correct restoration and invalid-file handling."
+      },
+      {
+        "id": "access",
+        "code": "R08",
+        "title": "Accessible controls and interface",
+        "evidence": "Demonstrate keyboard access, readable contrast, clear feedback and one user-tested accessibility improvement."
+      }
+    ],
+    "tasks": [],
+    "dailyNotes": []
+  },
+  "team": {
+    "name": "EscapeBot^2",
+    "mode": "solo",
+    "project": "EscapeBot^2",
+    "projectRepo": "",
+    "members": [
+      {
+        "name": "Aiden Mendoza",
+        "role": "Gameplay developer, testing, and documentation"
+      }
+    ]
+  },
+  "sharedPlan": {
+    "goal": "",
+    "plan": "",
+    "tasks": []
+  },
+  "completedReports": []
+}
