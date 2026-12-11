@@ -9,7 +9,9 @@
     "path": "explore",
     "selected": [
       "save",
-      "access"
+      "access",
+      "modular",
+      "tests"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -60,6 +62,18 @@
         "code": "R08",
         "title": "Accessible controls and interface",
         "evidence": "Demonstrate keyboard access, readable contrast, clear feedback and one user-tested accessibility improvement."
+      },
+      {
+        "id": "modular",
+        "code": "R09",
+        "title": "Modular architecture",
+        "evidence": "Show a module/class diagram, clear responsibilities and a change made without rewriting unrelated systems."
+      },
+      {
+        "id": "tests",
+        "code": "R10",
+        "title": "Automated regression tests",
+        "evidence": "Run meaningful normal, boundary and failure tests. Show a defect the suite detects."
       }
     ],
     "tasks": [],
