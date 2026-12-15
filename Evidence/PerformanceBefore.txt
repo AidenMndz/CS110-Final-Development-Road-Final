@@ -1,0 +1,9 @@
+sample 1: 21.577 ms
+sample 2: 21.497 ms
+sample 3: 21.541 ms
+sample 4: 21.296 ms
+sample 5: 21.974 ms
+sample 6: 21.940 ms
+sample 7: 21.587 ms
+calls: 2000000; median: 21.577 ms; checksum: -783999939.0949402
+runtime: 10.0.13; OS: macOS 27.2.1; arch: Arm64

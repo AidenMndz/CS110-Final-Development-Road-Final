@@ -322,3 +322,21 @@ Walk(new Vector2(62,180));
 Walk(game.Lift);
 game.Activate();
 Check(game.Deck == 0, "Return from the satellite to the main deck");
+
+Check(ProfileValidation.Range(-7, 0, OutpostLevel.Count) == 0, "Invalid negative progress clamps to zero");
+Check(ProfileValidation.Range(999, 0, OutpostLevel.Count) == OutpostLevel.Count, "Excess progress clamps to campaign length");
+Check(ProfileValidation.Range(-1, 0, 3) == 0 && ProfileValidation.Range(99, 0, 3) == 3, "Invalid cosmetic indexes clamp");
+Check(ProfileValidation.Unit(float.NaN, 0.75f) == 0.75f, "NaN preference uses safe default");
+Check(ProfileValidation.Unit(float.PositiveInfinity, 0.5f) == 0.5f && ProfileValidation.Unit(float.NegativeInfinity, 0.5f) == 0.5f, "Infinite preferences use safe default");
+Check(ProfileValidation.Unit(-2, 0.5f) == 0 && ProfileValidation.Unit(2, 0.5f) == 1, "Out-of-range color values clamp");
+
+for (int level = 1; level <= OutpostLevel.Count; level++)
+{
+    var delivery = new Delivery(level);
+    for (int index = 0; index < delivery.ButtonCount; index++)
+    {
+        double angle = level * 0.31 + index * 2 * Math.PI / delivery.ButtonCount;
+        var expected = delivery.SatelliteCenter + new Vector2((float)Math.Cos(angle), (float)Math.Sin(angle)) * 73;
+        Check(delivery.PodPoint(index) == expected, $"Level {level} cached satellite button {index} matches geometry");
+    }
+}

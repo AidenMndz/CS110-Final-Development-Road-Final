@@ -60,3 +60,16 @@ The default output is `Builds/EscapeBot2-v1.1-mac.app`. Keep an earlier working 
 ## Evidence
 
 [Gameplay checks](Evidence/GameplayChecks.txt) include all 20 sectors and both finale outcomes. They run the gameplay model. For runtime evidence, capture the opening radio scene, a single-robot gate, a late twin chamber, both ending screens, and Workshop and progress before and after a restart. External playtesting needs three actual players, feedback, a revision, and a retest.
+
+## Code evidence and verification
+
+See [Evidence/README.md](Evidence/README.md) for the evidence map and remaining
+manual checks. Run `bash Checks/verify-defect.sh` for an isolated regression
+test with an injected defect. The security notes and performance measurements
+are in [Evidence/SECURITY.md](Evidence/SECURITY.md) and
+[Evidence/PERFORMANCE.md](Evidence/PERFORMANCE.md).
+
+For a versioned macOS build, close the project in Unity and run
+`bash Tools/build-macos.sh v1.2`. The script runs the checks before building.
+Set UNITY_BIN if needed. See Evidence/BuildAttempt.txt for the recorded
+batch-build attempt and its environment limitation.

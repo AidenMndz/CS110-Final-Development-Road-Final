@@ -1,0 +1,13 @@
+Unity 6000.7.0f1 batch build attempt
+Result: failed before project import/build completed.
+The Unity Package Manager process reported:
+  Error: listen EPERM: operation not permitted /tmp/Unity-Upm-45628.sock
+Unity then reported it could not connect to the Package Manager IPC stream.
+No successful player build was produced by this attempt.
+Run Tools/build-macos.sh with the installed editor in a normal local session
+after closing Unity for this project. Verify and record the resulting app.
+
+A second attempt with Unity's -noUpm option also stopped before the build.
+The Editor reported that its UDS client shared memory could not be created
+or mapped. No successful build was produced. This is an environment failure,
+not evidence of a passing player build.

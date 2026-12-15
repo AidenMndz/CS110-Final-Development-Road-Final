@@ -306,3 +306,63 @@ PASS Mirror off stops steering the inactive robot
 PASS Skybridge glazing contains Atlas
 PASS Seed vault register can be inspected
 PASS Return from the satellite to the main deck
+PASS Invalid negative progress clamps to zero
+PASS Excess progress clamps to campaign length
+PASS Invalid cosmetic indexes clamp
+PASS NaN preference uses safe default
+PASS Infinite preferences use safe default
+PASS Out-of-range color values clamp
+PASS Level 1 cached satellite button 0 matches geometry
+PASS Level 1 cached satellite button 1 matches geometry
+PASS Level 2 cached satellite button 0 matches geometry
+PASS Level 2 cached satellite button 1 matches geometry
+PASS Level 3 cached satellite button 0 matches geometry
+PASS Level 3 cached satellite button 1 matches geometry
+PASS Level 4 cached satellite button 0 matches geometry
+PASS Level 4 cached satellite button 1 matches geometry
+PASS Level 5 cached satellite button 0 matches geometry
+PASS Level 5 cached satellite button 1 matches geometry
+PASS Level 6 cached satellite button 0 matches geometry
+PASS Level 6 cached satellite button 1 matches geometry
+PASS Level 7 cached satellite button 0 matches geometry
+PASS Level 7 cached satellite button 1 matches geometry
+PASS Level 7 cached satellite button 2 matches geometry
+PASS Level 8 cached satellite button 0 matches geometry
+PASS Level 8 cached satellite button 1 matches geometry
+PASS Level 8 cached satellite button 2 matches geometry
+PASS Level 9 cached satellite button 0 matches geometry
+PASS Level 9 cached satellite button 1 matches geometry
+PASS Level 9 cached satellite button 2 matches geometry
+PASS Level 10 cached satellite button 0 matches geometry
+PASS Level 10 cached satellite button 1 matches geometry
+PASS Level 10 cached satellite button 2 matches geometry
+PASS Level 11 cached satellite button 0 matches geometry
+PASS Level 11 cached satellite button 1 matches geometry
+PASS Level 11 cached satellite button 2 matches geometry
+PASS Level 12 cached satellite button 0 matches geometry
+PASS Level 12 cached satellite button 1 matches geometry
+PASS Level 12 cached satellite button 2 matches geometry
+PASS Level 13 cached satellite button 0 matches geometry
+PASS Level 13 cached satellite button 1 matches geometry
+PASS Level 13 cached satellite button 2 matches geometry
+PASS Level 14 cached satellite button 0 matches geometry
+PASS Level 14 cached satellite button 1 matches geometry
+PASS Level 14 cached satellite button 2 matches geometry
+PASS Level 15 cached satellite button 0 matches geometry
+PASS Level 15 cached satellite button 1 matches geometry
+PASS Level 15 cached satellite button 2 matches geometry
+PASS Level 16 cached satellite button 0 matches geometry
+PASS Level 16 cached satellite button 1 matches geometry
+PASS Level 16 cached satellite button 2 matches geometry
+PASS Level 17 cached satellite button 0 matches geometry
+PASS Level 17 cached satellite button 1 matches geometry
+PASS Level 17 cached satellite button 2 matches geometry
+PASS Level 18 cached satellite button 0 matches geometry
+PASS Level 18 cached satellite button 1 matches geometry
+PASS Level 18 cached satellite button 2 matches geometry
+PASS Level 19 cached satellite button 0 matches geometry
+PASS Level 19 cached satellite button 1 matches geometry
+PASS Level 19 cached satellite button 2 matches geometry
+PASS Level 20 cached satellite button 0 matches geometry
+PASS Level 20 cached satellite button 1 matches geometry
+PASS Level 20 cached satellite button 2 matches geometry

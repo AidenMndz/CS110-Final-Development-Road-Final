@@ -3,8 +3,13 @@
 /Logs/
 /Obj/
 /UserSettings/
-*.sln
-*.csproj
+/Builds/
 /Checks/bin/
 /Checks/obj/
+/Performance/bin/
+/Performance/obj/
+*.sln
+*.slnx
+*.csproj
 !/Checks/Checks.csproj
+!/Performance/Benchmark.csproj

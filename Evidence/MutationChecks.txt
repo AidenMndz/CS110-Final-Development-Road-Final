@@ -1,0 +1,5 @@
+Baseline suite in an isolated copy
+Baseline passing checks: 368
+Injected defect in temporary copy: relay ignores missing cells
+PASS: Require all cells detected the injected defect
+Original project was not modified by the mutation test.

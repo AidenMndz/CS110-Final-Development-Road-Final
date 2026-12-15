@@ -11,6 +11,7 @@ public sealed class Delivery
     private readonly Vector2[] robots;
     private readonly float[] heights = new float[2];
     private readonly float[] verticalSpeeds = new float[2];
+    private readonly Vector2[] podPoints;
 
     public int Deck { get; private set; }
     public int TopDeck => Level.Number >= 8 ? 2 : 1;
@@ -29,10 +30,13 @@ public sealed class Delivery
     public int ButtonStep { get; private set; }
     public bool PodOnline => ButtonStep == ButtonCount;
     public int NextButton => (Level.Number + ButtonStep * (Level.Number % 2 == 0 ? 1 : -1) + 6) % ButtonCount;
-    public Vector2 PodPoint(int index)
+    public Vector2 PodPoint(int index) => (uint)index < (uint)podPoints.Length
+        ? podPoints[index] : CalculatePodPoint(Level.Number, index, ButtonCount, SatelliteCenter);
+
+    private static Vector2 CalculatePodPoint(int number, int index, int count, Vector2 center)
     {
-        double a = Level.Number * 0.31 + index * 2 * System.Math.PI / ButtonCount;
-        return SatelliteCenter + new Vector2((float)System.Math.Cos(a),(float)System.Math.Sin(a))*73;
+        double a = number * 0.31 + index * 2 * System.Math.PI / count;
+        return center + new Vector2((float)System.Math.Cos(a),(float)System.Math.Sin(a))*73;
     }
     public int LiftFrom { get; private set; }
     public float LiftProgress { get; private set; } = 1;
@@ -115,6 +119,9 @@ public sealed class Delivery
     public Delivery(int level = 1)
     {
         Level = new OutpostLevel(level);
+        podPoints = new Vector2[ButtonCount];
+        for (int i = 0; i < podPoints.Length; i++)
+            podPoints[i] = CalculatePodPoint(Level.Number, i, ButtonCount, SatelliteCenter);
         collected = new bool[TotalCells];
         robots = Level.Twin ? new[] { new Vector2(105, 215), new Vector2(105, 320) }
             : new[] { new Vector2(105, 260) };
