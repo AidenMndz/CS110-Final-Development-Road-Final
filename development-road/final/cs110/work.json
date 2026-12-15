@@ -12,14 +12,17 @@
       "branch",
       "settings",
       "dialogue",
-      "access",
       "modular",
       "tests",
-      "external",
       "defense",
       "levels",
       "secure",
-      "profile"
+      "access",
+      "external",
+      "release",
+      "sales",
+      "profile",
+      "pipeline"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -84,12 +87,6 @@
         "evidence": "Use data-driven interactions in more than one situation; show how new content can be added."
       },
       {
-        "id": "access",
-        "code": "R08",
-        "title": "Accessible controls and interface",
-        "evidence": "Demonstrate keyboard access, readable contrast, clear feedback and one user-tested accessibility improvement."
-      },
-      {
         "id": "modular",
         "code": "R09",
         "title": "Modular architecture",
@@ -100,12 +97,6 @@
         "code": "R10",
         "title": "Automated regression tests",
         "evidence": "Run meaningful normal, boundary and failure tests. Show a defect the suite detects."
-      },
-      {
-        "id": "external",
-        "code": "R13",
-        "title": "External playtest and revision",
-        "evidence": "Use consented feedback from at least three testers; document problems, fixes and retest evidence."
       },
       {
         "id": "defense",
@@ -126,10 +117,40 @@
         "evidence": "Document threats relevant to the project and test validation, safe error handling and protection of private data."
       },
       {
+        "id": "access",
+        "code": "R08",
+        "title": "Accessible controls and interface",
+        "evidence": "Demonstrate keyboard access, readable contrast, clear feedback and one user-tested accessibility improvement."
+      },
+      {
+        "id": "external",
+        "code": "R13",
+        "title": "External playtest and revision",
+        "evidence": "Use consented feedback from at least three testers; document problems, fixes and retest evidence."
+      },
+      {
+        "id": "release",
+        "code": "R19",
+        "title": "Public release on an approved platform",
+        "evidence": "Publish an accessible working build, versioned release notes and installation/run instructions on Steam or an approved equivalent. Platform acceptance alone earns no points."
+      },
+      {
+        "id": "sales",
+        "code": "R20",
+        "title": "Front-facing HTML product page",
+        "evidence": "Create an original responsive product page with screenshots, accurate features, credits, accessibility and a working release/download link."
+      },
+      {
         "id": "profile",
         "code": "R12",
         "title": "Measure and improve performance",
         "evidence": "Record a repeatable baseline, identify a measured bottleneck, improve it and compare results."
+      },
+      {
+        "id": "pipeline",
+        "code": "R22",
+        "title": "Repeatable build and release pipeline",
+        "evidence": "Demonstrate a reproducible build, checks, artifact/version naming and rollback or recovery notes."
       }
     ],
     "tasks": [],
