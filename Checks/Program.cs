@@ -6,13 +6,18 @@ game.Activate();
 Check(!game.GateOpen && game.Status.StartsWith("Out of range"), "Reject activation from spawn");
 Walk(Delivery.Relay);
 game.Activate();
-Check(!game.GateOpen && game.Status.Contains("3 more"), "Require all cells");
-for (int i = 0; i < game.TotalCells; i++)
+Check(!game.GateOpen && game.Status.Contains("4 more"), "Require all cells");
+for (int i = 0; i < game.Level.Cells.Length; i++)
 {
     Walk(game.CellPosition(i));
     game.Move(Vector2.Zero, 0.05f);
     Check(game.CollectedCount == i + 1, $"Collect cell {i + 1} once");
 }
+Walk(game.Lift);
+game.Activate();
+ServicePod();
+Walk(game.Lift);
+game.Activate();
 Walk(new Vector2(595, 260));
 for (int i = 0; i < 20; i++)
     game.Move(Vector2.UnitX, 0.05f);
@@ -29,6 +34,25 @@ Check(game.Complete && game.Position == finish, "Exit ends delivery and stops mo
 game = new Delivery();
 Check(game.CollectedCount == 0 && !game.Complete && !game.GateOpen, "Restart clears mission state");
 
+void ServicePod()
+{
+    Walk(new Vector2(62,180));
+    Walk(game.SatelliteCenter);
+    Walk(game.CellPosition(game.Level.Cells.Length));
+    Check(!game.CellCollected(game.Level.Cells.Length), "Satellite rack stays locked before switching");
+    Walk(game.PodPoint((game.NextButton+1)%game.ButtonCount));
+    game.Activate();
+    for (int i=0;i<game.ButtonCount;i++)
+    {
+        Walk(game.PodPoint(game.NextButton));
+        game.Activate();
+    }
+    Check(game.PodOnline, $"Sector {game.Level.Number} powers its satellite");
+    for(int i=game.Level.Cells.Length;i<game.TotalCells;i++) Walk(game.CellPosition(i));
+    Walk(game.SatelliteCenter);
+    Walk(new Vector2(62,180));
+}
+
 void Walk(Vector2 target)
 {
     for (int step = 0; step < 200; step++)
@@ -36,10 +60,19 @@ void Walk(Vector2 target)
         Vector2 remaining = target - game.Position;
         if (remaining.LengthSquared() < 0.01f || game.Complete)
             return;
-        game.Move(Vector2.Normalize(remaining), Math.Min(0.05f, remaining.Length() / 240f));
+        game.Move(Vector2.Normalize(remaining), Math.Min(0.05f, remaining.Length() / 195f));
     }
     throw new Exception($"Couldn't reach {target}");
 }
+
+var archive = new ArchiveRescue();
+Check(archive.Finish() == EscapeEnding.Evacuated, "Leaving without decoding evacuates without the archive");
+foreach (char tone in "011") archive.Tune(tone == '1');
+Check(!archive.Recovered, "An incorrect tone does not recover the archive");
+foreach (char tone in "010011") archive.Tune(tone == '1');
+Check(archive.Recovered && archive.Finish() == EscapeEnding.ArchiveRecovered, "Decoding the six-tone signal produces the recovered archive ending");
+archive.Tune(false);
+Check(archive.Recovered, "Tuning after recovery preserves the archive");
 
 void Check(bool condition, string label)
 {
@@ -51,6 +84,19 @@ void Check(bool condition, string label)
 for (int number = 2; number <= 10; number++)
 {
     game = new Delivery(number);
+    {
+        Walk(game.Lift);
+        for (int deck = 1; deck <= game.TopDeck; deck++)
+        {
+            game.Activate();
+            Check(game.Deck == deck, $"Level {number} reaches deck {deck + 1}");
+            if (deck == 1) ServicePod();
+            Walk(game.Desk);
+            game.Activate();
+            Walk(game.Lift);
+        }
+        game.Activate();
+    }
     var level = game.Level;
     Check(!game.SecurityOpen && game.Lights != level.Goal, $"Level {number} starts locked");
 
@@ -92,7 +138,13 @@ for (int number = 2; number <= 10; number++)
     Route(game.CellPosition(2));
     Route(Delivery.Relay);
     game.Activate();
-    Check(game.GateOpen && game.CollectedCount == 3, $"Level {number} powers the relay");
+    if (game.Terminal)
+    {
+        game.EnterSeal(game.Stamp(0) % 3 + 1);
+        Check(game.Digits == 0, "Wrong seal resets terminal");
+        for (int slot = 0; slot < 3; slot++) game.EnterSeal(game.Stamp(slot));
+    }
+    Check(game.GateOpen && game.CollectedCount == game.TotalCells, $"Level {number} powers the relay");
     Route(new Vector2(710, 260));
     Check(game.Complete, $"Level {number} is playable from spawn to exit");
 }
@@ -120,7 +172,26 @@ int Zone(float x) => x < 240 ? 0 : x < 369 ? 1 : x < 532 ? 2 : 3;
 
 for (int number = 11; number <= OutpostLevel.Count; number++)
 {
+    PlayTwin(number, false);
+}
+PlayTwin(OutpostLevel.Count, true);
+
+void PlayTwin(int number, bool recoverArchive)
+{
     game = new Delivery(number);
+    {
+        Walk(game.Lift);
+        for (int deck = 1; deck <= game.TopDeck; deck++)
+        {
+            game.Activate();
+            Check(game.Deck == deck, $"Level {number} reaches deck {deck + 1}");
+            if (deck == 1) ServicePod();
+            Walk(game.Desk);
+            game.Activate();
+            Walk(game.Lift);
+        }
+        game.Activate();
+    }
     var level = game.Level;
     Check(level.Twin && !game.RemoteOpen(0) && !game.RemoteOpen(1), $"Level {number}: two sealed chambers");
     Vector2 otherStart = game.RobotPosition(1);
@@ -154,19 +225,34 @@ for (int number = 11; number <= OutpostLevel.Count; number++)
     }
     Check(game.SecurityOpen && game.Lights == level.Goal, $"Level {number}: all linked lights unlock the vault");
 
-    for (int cell = 0; cell < game.TotalCells; cell++)
+    for (int cell = 0; cell < game.Level.Cells.Length; cell++)
     {
         Vector2 position = game.CellPosition(cell);
         Select(position.Y < 260 ? 0 : 1);
         AcrossChamber(position);
     }
-    Check(game.CollectedCount == 3, $"Level {number}: recover cells from both rooms");
+    Check(game.CollectedCount == game.TotalCells, $"Level {number}: recover cells from both rooms");
 
     Select(0);
     AcrossChamber(game.RelayPoint);
     game.Activate();
+    if (game.Terminal)
+    {
+        game.EnterSeal(game.Stamp(0) % 3 + 1);
+        Check(game.Digits == 0, "Wrong seal resets terminal");
+        for (int slot = 0; slot < 3; slot++) game.EnterSeal(game.Stamp(slot));
+    }
     Check(game.GateOpen, $"Level {number}: Atlas powers the exit");
+    if (number == OutpostLevel.Count)
+    {
+        Check(game.ArchiveAvailable, "Final relay enables archive tuning");
+        if (recoverArchive)
+            foreach (char tone in "010011") game.TuneArchive(tone == '1');
+    }
     AcrossChamber(new Vector2(710, 235));
+    if (number == OutpostLevel.Count)
+        Check(game.Ending == (recoverArchive ? EscapeEnding.ArchiveRecovered : EscapeEnding.Evacuated),
+            recoverArchive ? "Final exit records archive recovery" : "Final exit records evacuation without archive");
     Check(game.Complete, $"Level {number}: campaign puzzle clears");
 }
 
@@ -220,3 +306,19 @@ game.ToggleMirror();
 emberStart = game.RobotPosition(1);
 game.Move(Vector2.UnitX, 0.05f);
 Check(game.RobotPosition(1) == emberStart, "Mirror off stops steering the inactive robot");
+
+game = new Delivery(1);
+Walk(game.Lift);
+game.Activate();
+Walk(new Vector2(62,180));
+Walk(new Vector2(-160,180));
+for (int i=0; i<20; i++) game.Move(Vector2.UnitY,0.05f);
+Check(game.Position.Y <= 203, "Skybridge glazing contains Atlas");
+Walk(new Vector2(-160,180));
+Walk(game.SatelliteCenter);
+game.Activate();
+Check(game.Status.Contains("alien seeds"), "Seed vault register can be inspected");
+Walk(new Vector2(62,180));
+Walk(game.Lift);
+game.Activate();
+Check(game.Deck == 0, "Return from the satellite to the main deck");

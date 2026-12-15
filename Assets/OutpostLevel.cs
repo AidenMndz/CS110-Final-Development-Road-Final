@@ -66,8 +66,9 @@ public sealed class OutpostLevel
                 effects[index] = 1 << index;
                 if (number >= 14 && index + 2 < SwitchCount)
                     effects[index] |= 1 << (index + 2);
-                if (number >= 17 && index + 3 < SwitchCount)
-                    effects[index] |= 1 << (index + 3);
+                int crossLink = 3 + (number % 3);
+                if (number >= 17 && index + crossLink < SwitchCount)
+                    effects[index] |= 1 << (index + crossLink);
             }
 
             InitialLights = number == 12 ? 0 : Goal;

@@ -12,10 +12,69 @@ public sealed class Delivery
     private readonly float[] heights = new float[2];
     private readonly float[] verticalSpeeds = new float[2];
 
+    public int Deck { get; private set; }
+    public int TopDeck => Level.Number >= 8 ? 2 : 1;
+    public Vector2 Lift => new Vector2(62, 150);
+    public Vector2 Desk => new Vector2(310, 180);
+    public bool Near(Vector2 point) => Vector2.DistanceSquared(Position, point) < 32 * 32;
+    public Vector2 SatelliteCenter => new Vector2(-460 - ((Level.Number-1) % 5)*28,180);
+    public static readonly string[] Satellites = {
+        "Seed Conservatory","Cryogenic Nursery","Weather Mast","Solar Forge","Echo Observatory",
+        "Spore Library","Ice Core Bank","Storm Recorder","Prism Foundry","Pulsar Array",
+        "Coral Incubator","Vaccine Coldroom","Aurora Monitor","Isotope Kiln","Transit Beacon",
+        "Embryo Sanctuary","Witness Repository","Signal Observatory","Quarantine Furnace","First Contact Array"
+    };
+    public string Satellite => Satellites[Level.Number-1];
+    public int ButtonCount => Level.Number < 7 ? 2 : 3;
+    public int ButtonStep { get; private set; }
+    public bool PodOnline => ButtonStep == ButtonCount;
+    public int NextButton => (Level.Number + ButtonStep * (Level.Number % 2 == 0 ? 1 : -1) + 6) % ButtonCount;
+    public Vector2 PodPoint(int index)
+    {
+        double a = Level.Number * 0.31 + index * 2 * System.Math.PI / ButtonCount;
+        return SatelliteCenter + new Vector2((float)System.Math.Cos(a),(float)System.Math.Sin(a))*73;
+    }
+    public int LiftFrom { get; private set; }
+    public float LiftProgress { get; private set; } = 1;
+    private bool OnCrewDeck(Vector2 point)
+    {
+        if (point.X >= 37 && point.X <= 388 && point.Y >= 125 && point.Y <= 235) return true;
+        if (Deck != 1) return false;
+        bool onBridge = point.X >= SatelliteCenter.X && point.X <= 37 && System.Math.Abs(point.Y - 180) <= 23;
+        return onBridge || Vector2.DistanceSquared(point,SatelliteCenter) <= 96 * 96;
+    }
+
+    public int Notes { get; private set; }
+    public bool Authorized { get; private set; }
+    public bool Terminal { get; private set; }
+    public int Digits { get; private set; }
+    public int Stamp(int slot) => 1 + (Level.Number + slot * slot + slot / 2) % 3;
+    public string Paper(int deck)
+    {
+        string[] names = { "sun", "moon", "comet" };
+        string a = names[Stamp(0)-1], b = names[Stamp(1)-1], c = names[Stamp(2)-1];
+        if (deck == 1) return $"Flight engineer's slip: first seal {a}, last seal {c}. "
+            + (TopDeck == 1 ? $"The {b} seal belongs between them." : "Observation holds the middle seal.");
+        return $"Observation carbon copy: the middle seal is the {b}. Send no specimen without consent.";
+    }
+
+    public void EnterSeal(int key)
+    {
+        if (!Terminal) return;
+        if (key != Stamp(Digits)) { Digits = 0; Status = "Seal rejected. Sequence reset."; return; }
+        if (++Digits == 3)
+        {
+            Authorized = true;
+            Terminal = false;
+            GateOpen = true;
+            Status = "Crew authorization accepted. Exit open.";
+        }
+    }
+
     public bool Mirror { get; private set; }
     public void ToggleMirror()
     {
-        if (Level.Twin && !Complete)
+        if (LiftProgress >= 1 && Deck == 0 && !Terminal && Level.Twin && !Complete)
         {
             Mirror = !Mirror;
             Status = Mirror ? "Mirror on. Both robots move across their own chambers." : "Mirror off. Only the active robot moves.";
@@ -31,12 +90,27 @@ public sealed class Delivery
     public OutpostLevel Level { get; }
     public int Lights { get; private set; }
     public bool SecurityOpen => Level.SwitchCount == 0 || securityOpen;
-    public int TotalCells => Level.Cells.Length;
+    public int TotalCells => Level.Cells.Length + (Level.Number >= 11 ? 2 : 1);
+    public bool SatelliteCell(int index) => index >= Level.Cells.Length;
     public int CollectedCount { get; private set; }
+    private readonly ArchiveRescue archive = new ArchiveRescue();
+    public EscapeEnding Ending { get; private set; }
+    public bool ArchiveAvailable => Level.Number == OutpostLevel.Count && GateOpen && ActiveRobot == 0 && InRange && !Complete;
+    public string ArchiveProgress => archive.Progress;
+    public bool ArchiveRecovered => archive.Recovered;
+
+    public void TuneArchive(bool high)
+    {
+        if (!ArchiveAvailable) return;
+        archive.Tune(high);
+        Status = archive.Recovered ? "Archive recovered. Take the recording to the exit."
+            : $"Archive signal {archive.Progress}. Tune with 1 and 2, or leave through the exit.";
+    }
+
     public bool GateOpen { get; private set; }
     public bool Complete { get; private set; }
     public Vector2 Position => robots[ActiveRobot];
-    public string Status { get; private set; } = "Collect all three power cells.";
+    public string Status { get; private set; } = "Collect the berth cells and visit the satellite via the crew lift.";
 
     public Delivery(int level = 1)
     {
@@ -50,13 +124,13 @@ public sealed class Delivery
                 : "Light every panel to unlock the security door.";
     }
 
-    public Vector2 CellPosition(int index) => Level.Cells[index];
+    public Vector2 CellPosition(int index) => SatelliteCell(index) ? SatelliteCenter + new Vector2(0,index == Level.Cells.Length ? -33 : 33) : Level.Cells[index];
     public bool CellCollected(int index) => collected[index];
     public bool InRange => Vector2.DistanceSquared(Position, RelayPoint) <= RelayRange * RelayRange;
 
     public void SwitchRobot()
     {
-        if (!Level.Twin || Complete)
+        if (LiftProgress < 1 || Deck != 0 || Terminal || !Level.Twin || Complete)
             return;
 
         ActiveRobot = 1 - ActiveRobot;
@@ -65,7 +139,7 @@ public sealed class Delivery
 
     public void Jump()
     {
-        if (Complete)
+        if (Complete || LiftProgress < 1)
             return;
         for (int robot = 0; robot < robots.Length; robot++)
         {
@@ -91,6 +165,29 @@ public sealed class Delivery
         if (direction.LengthSquared() > 1f)
             direction = Vector2.Normalize(direction);
 
+        if (LiftProgress < 1)
+        {
+            LiftProgress = System.Math.Min(1, LiftProgress + seconds / 1.15f);
+            return;
+        }
+        if (Terminal) return;
+        if (Deck > 0)
+        {
+            Vector2 next = Position + direction * (195f * seconds);
+            Vector2 step = new Vector2(next.X, Position.Y);
+            if (OnCrewDeck(step)) robots[0] = step;
+            step = new Vector2(Position.X,next.Y);
+            if (OnCrewDeck(step)) robots[0] = step;
+            if (Deck == 1 && PodOnline)
+                for (int i=Level.Cells.Length;i<TotalCells;i++)
+                    if (!collected[i] && Vector2.DistanceSquared(Position,CellPosition(i)) < 24*24)
+                    {
+                        collected[i] = true;
+                        CollectedCount++;
+                        Status = $"{Satellite} cell secured. Return by the bridge.";
+                    }
+            return;
+        }
         MoveRobot(ActiveRobot, direction, seconds);
         if (Mirror && !Complete)
             MoveRobot(1 - ActiveRobot, new Vector2(direction.X, -direction.Y), seconds);
@@ -99,14 +196,14 @@ public sealed class Delivery
     private void MoveRobot(int robot, Vector2 direction, float seconds)
     {
         Vector2 position = robots[robot];
-        Vector2 target = position + direction * (240f * seconds);
+        Vector2 target = position + direction * (195f * seconds);
         target = Vector2.Clamp(target, new Vector2(37, 125), new Vector2(763, 407));
         // Check both axes separately so the courier slides along the barrier.
         float x = Blocked(robot, target.X, position.Y) ? position.X : target.X;
         float y = Blocked(robot, x, target.Y) ? position.Y : target.Y;
         robots[robot] = new Vector2(x, y);
 
-        for (int index = 0; index < TotalCells; index++)
+        for (int index = 0; index < Level.Cells.Length; index++)
         {
             if (collected[index] || (Level.Twin && (CellPosition(index).Y > 260 ? 1 : 0) != robot) || Vector2.DistanceSquared(robots[robot], CellPosition(index)) > 24f * 24f)
                 continue;
@@ -121,6 +218,7 @@ public sealed class Delivery
         if (GateOpen && robot == 0 && x >= 675 && x <= 754 && y >= 230 && y <= 287)
         {
             Complete = true;
+            if (Level.Number == OutpostLevel.Count) Ending = archive.Finish();
             Status = Level.Number == OutpostLevel.Count
                 ? "All deliveries complete. Press R to replay the campaign."
                 : "Sector clear. Press Enter to continue.";
@@ -131,6 +229,34 @@ public sealed class Delivery
     {
         if (Complete)
             return;
+
+        if (LiftProgress < 1) return;
+        if (Terminal) { Terminal = false; Digits = 0; return; }
+        if (ActiveRobot == 0 && Near(Lift))
+        {
+            LiftFrom = Deck;
+            LiftProgress = 0;
+            Deck = (Deck + 1) % (TopDeck + 1);
+            Mirror = false;
+            Status = Deck == 0 ? "Service deck." : "Inspect the crew desk. Return to lift for the next deck.";
+            return;
+        }
+        if (Deck > 0)
+        {
+            if (Deck == 1 && !PodOnline)
+                for (int i=0;i<ButtonCount;i++)
+                    if (Near(PodPoint(i)))
+                    {
+                        if (i == NextButton) ButtonStep++;
+                        else ButtonStep = 0;
+                        Status = PodOnline ? "Power rack open. Collect the satellite cells." : $"Trace the lit circuit to switch {(char)('A'+NextButton)}.";
+                        return;
+                    }
+            if (Deck == 1 && Near(SatelliteCenter))
+                Status = Level.Number != 1 ? $"{Satellite} register: reserve power is routed through the local switch bank." : "Seed vault: the last tray holds alien seeds. Ember quietly leaves the grow lights on.";
+            if (Near(Desk)) { Notes |= 1 << (Deck - 1); Status = Paper(Deck); }
+            return;
+        }
 
         for (int index = 0; index < Level.SwitchCount; index++)
         {
@@ -163,6 +289,14 @@ public sealed class Delivery
             Status = "Relay online. The gate is already open.";
         else if (CollectedCount < TotalCells)
             Status = $"Relay needs {TotalCells - CollectedCount} more power cells.";
+        else if (Level.Number >= 3 && Notes != (1 << TopDeck) - 1)
+            Status = "Missing crew slips. Take Atlas to the lift beside the berth.";
+        else if (Level.Number >= 3 && !Authorized)
+        {
+            Terminal = true;
+            Digits = 0;
+            Status = "Enter the crew seals in order.";
+        }
         else
         {
             GateOpen = true;
@@ -181,9 +315,10 @@ public sealed class Delivery
         if (!SecurityOpen)
         {
             int outstanding = Lights ^ Level.Goal;
+            int solution = FirstSolution(outstanding);
             for (int index = 0; index < Level.SwitchCount; index++)
             {
-                if ((outstanding & (1 << index)) != 0)
+                if ((solution & (1 << index)) != 0)
                 {
                     string robot = !Level.Twin ? "" : index % 2 == 0 ? " with Atlas" : " with Ember";
                     return $"Try panel {(char)('A' + index)}{robot}. Its label shows what it flips.";
@@ -192,9 +327,21 @@ public sealed class Delivery
         }
 
         if (CollectedCount < TotalCells)
-            return Level.Twin ? "Check both chambers for cells. Space jumps over low rails."
+            return CollectedCount >= Level.Cells.Length && !PodOnline ? "Take Atlas up one deck, then cross the west bridge and follow the lit switches." : Level.Twin ? "Check both chambers for cells. Space jumps over low rails."
                 : "Walk over each floating power cell. Check both sides of the barriers.";
         return GateOpen ? "Take Atlas through the final gate to the exit." : "Bring Atlas to the relay and press E.";
+    }
+
+    private int FirstSolution(int outstanding)
+    {
+        for (int mask = 1; mask <= Level.Goal; mask++)
+        {
+            int changes = 0;
+            for (int index = 0; index < Level.SwitchCount; index++)
+                if ((mask & (1 << index)) != 0) changes ^= Level.Effect(index);
+            if (changes == outstanding) return mask;
+        }
+        return 0;
     }
 
     private bool Blocked(int robot, float x, float y)
