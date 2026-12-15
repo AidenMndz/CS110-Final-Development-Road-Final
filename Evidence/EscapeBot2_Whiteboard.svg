@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1130" viewBox="0 0 1680 1130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.15" fill="#d3d8d0"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#57727e"/></marker></defs>
+<rect x="0" y="0" width="1680" height="1130" rx="0" fill="#f5f3e9" stroke="none" stroke-width="1" />
+<rect x="0" y="0" width="1680" height="1130" rx="0" fill="url(#dots)" stroke="none" stroke-width="1" />
+<text x="48" y="45" font-size="17" font-weight="700" fill="#4b6970" letter-spacing="2">CS110  /  GAME DEVELOPMENT BOARD</text>
+<text x="46" y="105" font-size="59" font-weight="750" fill="#193643" >EscapeBot²</text>
+<text x="400" y="100" font-size="27" font-weight="500" fill="#4b6970" >Space-station puzzle game</text>
+<rect x="1330" y="49" width="300" height="30" rx="15" fill="#d4eae4" stroke="none" stroke-width="1" />
+<text x="1480.0" y="70" font-size="14" font-weight="700" fill="#29424b" text-anchor="middle">DESIGN &amp; IMPLEMENTATION</text>
+<line x1="48" y1="132" x2="1632" y2="132" stroke="#839b9d" stroke-width="2" />
+<rect x="51" y="161" width="360" height="500" rx="18" fill="#d7d6ca" stroke="none" stroke-width="1" />
+<rect x="48" y="156" width="360" height="500" rx="18" fill="#fffefa" stroke="#bcc7c6" stroke-width="2" />
+<rect x="67" y="175" width="38" height="36" rx="9" fill="#f4d99a" stroke="none" stroke-width="1" />
+<text x="86" y="200" font-size="17" font-weight="700" fill="#203642" text-anchor="middle">01</text>
+<text x="117" y="201" font-size="25" font-weight="700" fill="#263b49" >Game idea</text>
+<line x1="68" y1="224" x2="388" y2="224" stroke="#d7dfdc" stroke-width="1.5" />
+<rect x="68" y="240" width="128" height="30" rx="15" fill="#f8e7b5" stroke="none" stroke-width="1" />
+<text x="132.0" y="261" font-size="14" font-weight="700" fill="#29424b" text-anchor="middle">STORY</text>
+<text x="68" y="293" font-size="19" font-weight="400" fill="#344b59" >The crew vanished from</text>
+<text x="68" y="319" font-size="19" font-weight="400" fill="#344b59" >an intact space station.</text>
+<text x="68" y="345" font-size="19" font-weight="400" fill="#344b59" >Atlas and Ember search</text>
+<text x="68" y="371" font-size="19" font-weight="400" fill="#344b59" >for survivors and records.</text>
+<line x1="68" y1="395" x2="386" y2="395" stroke="#d7dfdc" stroke-width="1.5" />
+<rect x="68" y="411" width="150" height="30" rx="15" fill="#cbe8df" stroke="none" stroke-width="1" />
+<text x="143.0" y="432" font-size="14" font-weight="700" fill="#29424b" text-anchor="middle">CHARACTERS</text>
+<text x="68" y="465" font-size="19" font-weight="400" fill="#344b59" >Atlas · delivery robot</text>
+<text x="68" y="491" font-size="19" font-weight="400" fill="#344b59" >Ember · station robot</text>
+<text x="68" y="517" font-size="19" font-weight="400" fill="#344b59" >Both help unlock routes</text>
+<text x="68" y="543" font-size="19" font-weight="400" fill="#344b59" >through sealed chambers.</text>
+<rect x="67" y="582" width="321" height="54" rx="9" fill="#f7edce" stroke="none" stroke-width="1" />
+<text x="80" y="604" font-size="16" font-weight="600" fill="#4e4b37" >Ending · evacuate the crew;</text>
+<text x="80" y="624" font-size="16" font-weight="600" fill="#4e4b37" >optionally recover the archive.</text>
+<rect x="431" y="161" width="520" height="500" rx="18" fill="#d7d6ca" stroke="none" stroke-width="1" />
+<rect x="428" y="156" width="520" height="500" rx="18" fill="#fffefa" stroke="#bcc7c6" stroke-width="2" />
+<rect x="447" y="175" width="38" height="36" rx="9" fill="#a9d9cc" stroke="none" stroke-width="1" />
+<text x="466" y="200" font-size="17" font-weight="700" fill="#203642" text-anchor="middle">02</text>
+<text x="497" y="201" font-size="25" font-weight="700" fill="#263b49" >Player loop</text>
+<line x1="448" y1="224" x2="928" y2="224" stroke="#d7dfdc" stroke-width="1.5" />
+<line x1="463" y1="283" x2="463" y2="316" stroke="#799a94" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="463" cy="263" r="19" fill="#c8e8de" stroke="none" stroke-width="1"/>
+<text x="463" y="269" font-size="17" font-weight="700" fill="#29424b" text-anchor="middle">1</text>
+<text x="496" y="260" font-size="22" font-weight="700" fill="#263b49" >Explore</text>
+<text x="496" y="284" font-size="17" font-weight="400" fill="#435965" >Move through the station and decks.</text>
+<line x1="463" y1="360" x2="463" y2="393" stroke="#799a94" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="463" cy="340" r="19" fill="#f5dfaa" stroke="none" stroke-width="1"/>
+<text x="463" y="346" font-size="17" font-weight="700" fill="#29424b" text-anchor="middle">2</text>
+<text x="496" y="337" font-size="22" font-weight="700" fill="#263b49" >Inspect</text>
+<text x="496" y="361" font-size="17" font-weight="400" fill="#435965" >Read crew slips for seal clues.</text>
+<line x1="463" y1="437" x2="463" y2="470" stroke="#799a94" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="463" cy="417" r="19" fill="#c9e2ee" stroke="none" stroke-width="1"/>
+<text x="463" y="423" font-size="17" font-weight="700" fill="#29424b" text-anchor="middle">3</text>
+<text x="496" y="414" font-size="22" font-weight="700" fill="#263b49" >Solve</text>
+<text x="496" y="438" font-size="17" font-weight="400" fill="#435965" >Toggle panels and enter the sequence.</text>
+<line x1="463" y1="514" x2="463" y2="547" stroke="#799a94" stroke-width="2" marker-end="url(#arrow)"/>
+<circle cx="463" cy="494" r="19" fill="#c8e8de" stroke="none" stroke-width="1"/>
+<text x="463" y="500" font-size="17" font-weight="700" fill="#29424b" text-anchor="middle">4</text>
+<text x="496" y="491" font-size="22" font-weight="700" fill="#263b49" >Collect</text>
+<text x="496" y="515" font-size="17" font-weight="400" fill="#435965" >Recover main-deck and satellite cells.</text>
+<circle cx="463" cy="571" r="19" fill="#f5dfaa" stroke="none" stroke-width="1"/>
+<text x="463" y="577" font-size="17" font-weight="700" fill="#29424b" text-anchor="middle">5</text>
+<text x="496" y="568" font-size="22" font-weight="700" fill="#263b49" >Restore &amp; exit</text>
+<text x="496" y="592" font-size="17" font-weight="400" fill="#435965" >Power the relay, then reach the exit.</text>
+<text x="448" y="633" font-size="15" font-weight="600" fill="#4b6970" >Controls  WASD · arrows orbit · E interact · Tab switch</text>
+<rect x="971" y="161" width="664" height="500" rx="18" fill="#d7d6ca" stroke="none" stroke-width="1" />
+<rect x="968" y="156" width="664" height="500" rx="18" fill="#fffefa" stroke="#bcc7c6" stroke-width="2" />
+<rect x="987" y="175" width="38" height="36" rx="9" fill="#b8dbe9" stroke="none" stroke-width="1" />
+<text x="1006" y="200" font-size="17" font-weight="700" fill="#203642" text-anchor="middle">03</text>
+<text x="1037" y="201" font-size="25" font-weight="700" fill="#263b49" >Station layout</text>
+<line x1="988" y1="224" x2="1612" y2="224" stroke="#d7dfdc" stroke-width="1.5" />
+<text x="990" y="251" font-size="18" font-weight="500" fill="#4b6970" >Concept map · floors connect by lift</text>
+<rect x="990" y="282" width="392" height="77" rx="11" fill="#dfebf3" stroke="#8da3a6" stroke-width="1.5" />
+<text x="1005" y="310" font-size="20" font-weight="700" fill="#263b49" >Deck 3</text>
+<text x="1005" y="334" font-size="16" font-weight="400" fill="#405862" >Observation / second clue</text>
+<rect x="990" y="383" width="392" height="77" rx="11" fill="#d7eadf" stroke="#8da3a6" stroke-width="1.5" />
+<text x="1005" y="411" font-size="20" font-weight="700" fill="#263b49" >Deck 2</text>
+<text x="1005" y="435" font-size="16" font-weight="400" fill="#405862" >Crew bridge / satellite access</text>
+<rect x="990" y="484" width="392" height="77" rx="11" fill="#f4e5bf" stroke="#8da3a6" stroke-width="1.5" />
+<text x="1005" y="512" font-size="20" font-weight="700" fill="#263b49" >Deck 1</text>
+<text x="1005" y="536" font-size="16" font-weight="400" fill="#405862" >Berth / relay / exit</text>
+<line x1="1361" y1="355" x2="1361" y2="493" stroke="#57727e" stroke-width="2" stroke-dasharray="5 5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+<line x1="1382" y1="422" x2="1424" y2="422" stroke="#57727e" stroke-width="5" />
+<ellipse cx="1510" cy="422" rx="84" ry="65" fill="#e4edf4" stroke="#7498a9" stroke-width="2"/>
+<text x="1510" y="416" font-size="19" font-weight="700" fill="#29424b" text-anchor="middle">Satellite</text>
+<text x="1510" y="439" font-size="16" font-weight="500" fill="#4b6970" text-anchor="middle">switches</text>
+<text x="990" y="607" font-size="17" font-weight="500" fill="#4b6970" >Later sectors add a glass partition for linked robots.</text>
+<text x="990" y="632" font-size="16" font-weight="400" fill="#4b6970" >Each sector has a satellite route and changing puzzle layout.</text>
+<rect x="51" y="687" width="780" height="354" rx="18" fill="#d7d6ca" stroke="none" stroke-width="1" />
+<rect x="48" y="682" width="780" height="354" rx="18" fill="#fffefa" stroke="#bcc7c6" stroke-width="2" />
+<rect x="67" y="701" width="38" height="36" rx="9" fill="#b8dbe9" stroke="none" stroke-width="1" />
+<text x="86" y="726" font-size="17" font-weight="700" fill="#203642" text-anchor="middle">04</text>
+<text x="117" y="727" font-size="25" font-weight="700" fill="#263b49" >Code plan</text>
+<line x1="68" y1="750" x2="808" y2="750" stroke="#d7dfdc" stroke-width="1.5" />
+<rect x="70" y="776" width="184" height="60" rx="10" fill="#deece7" stroke="#9aafb2" stroke-width="1.5" />
+<text x="162.0" y="801" font-size="17" font-weight="700" fill="#263b49" text-anchor="middle">RelayOutpost</text>
+<text x="162.0" y="822" font-size="14" font-weight="400" fill="#435965" text-anchor="middle">Input + HUD</text>
+<rect x="310" y="776" width="188" height="60" rx="10" fill="#f5e4b7" stroke="#9aafb2" stroke-width="1.5" />
+<text x="404.0" y="801" font-size="17" font-weight="700" fill="#263b49" text-anchor="middle">Delivery</text>
+<text x="404.0" y="822" font-size="14" font-weight="400" fill="#435965" text-anchor="middle">Game state</text>
+<rect x="555" y="776" width="247" height="60" rx="10" fill="#dfebf3" stroke="#9aafb2" stroke-width="1.5" />
+<text x="678.5" y="801" font-size="17" font-weight="700" fill="#263b49" text-anchor="middle">OutpostLevel</text>
+<text x="678.5" y="822" font-size="14" font-weight="400" fill="#435965" text-anchor="middle">Layouts + switch effects</text>
+<line x1="254" y1="806" x2="305" y2="806" stroke="#57727e" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="498" y1="806" x2="550" y2="806" stroke="#57727e" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="70" y="866" width="232" height="60" rx="10" fill="#f1e1d9" stroke="#9aafb2" stroke-width="1.5" />
+<text x="186.0" y="891" font-size="17" font-weight="700" fill="#263b49" text-anchor="middle">EscapeBotProfile</text>
+<text x="186.0" y="912" font-size="14" font-weight="400" fill="#435965" text-anchor="middle">Progress + cosmetics</text>
+<rect x="328" y="866" width="236" height="60" rx="10" fill="#deece7" stroke="#9aafb2" stroke-width="1.5" />
+<text x="446.0" y="891" font-size="17" font-weight="700" fill="#263b49" text-anchor="middle">OutpostFacility</text>
+<text x="446.0" y="912" font-size="14" font-weight="400" fill="#435965" text-anchor="middle">Station + robot visuals</text>
+<rect x="590" y="866" width="212" height="60" rx="10" fill="#dfebf3" stroke="#9aafb2" stroke-width="1.5" />
+<text x="696.0" y="891" font-size="17" font-weight="700" fill="#263b49" text-anchor="middle">Checks</text>
+<text x="696.0" y="912" font-size="14" font-weight="400" fill="#435965" text-anchor="middle">Regression tests</text>
+<text x="70" y="966" font-size="18" font-weight="500" fill="#4b6970" >Separate systems make puzzles and visuals easier to change.</text>
+<text x="70" y="995" font-size="16" font-weight="500" fill="#4b6970" >Unity scene  ·  Assets/Outpost.unity</text>
+<rect x="851" y="687" width="784" height="354" rx="18" fill="#d7d6ca" stroke="none" stroke-width="1" />
+<rect x="848" y="682" width="784" height="354" rx="18" fill="#fffefa" stroke="#bcc7c6" stroke-width="2" />
+<rect x="867" y="701" width="38" height="36" rx="9" fill="#f2c5b2" stroke="none" stroke-width="1" />
+<text x="886" y="726" font-size="17" font-weight="700" fill="#203642" text-anchor="middle">05</text>
+<text x="917" y="727" font-size="25" font-weight="700" fill="#263b49" >Build &amp; evidence plan</text>
+<line x1="868" y1="750" x2="1612" y2="750" stroke="#d7dfdc" stroke-width="1.5" />
+<rect x="870" y="765" width="180" height="30" rx="15" fill="#cbe8df" stroke="none" stroke-width="1" />
+<text x="960.0" y="786" font-size="14" font-weight="700" fill="#29424b" text-anchor="middle">CODE EVIDENCE</text>
+<text x="870" y="817" font-size="17" font-weight="400" fill="#344b59" >R09  Architecture diagram</text>
+<text x="870" y="845" font-size="17" font-weight="400" fill="#344b59" >R10  Tests + caught defect</text>
+<text x="870" y="873" font-size="17" font-weight="400" fill="#344b59" >R11  Validation + risk notes</text>
+<text x="870" y="901" font-size="17" font-weight="400" fill="#344b59" >R12  Before / after benchmark</text>
+<rect x="1250" y="765" width="184" height="30" rx="15" fill="#f8e2b6" stroke="none" stroke-width="1" />
+<text x="1342.0" y="786" font-size="14" font-weight="700" fill="#29424b" text-anchor="middle">IN-GAME EVIDENCE</text>
+<text x="1250" y="817" font-size="17" font-weight="400" fill="#344b59" >R02 / R04  Save + settings</text>
+<text x="1250" y="845" font-size="17" font-weight="400" fill="#344b59" >R03  Both endings</text>
+<text x="1250" y="873" font-size="17" font-weight="400" fill="#344b59" >R08  User-tested improvement</text>
+<text x="1250" y="901" font-size="17" font-weight="400" fill="#344b59" >R15  Three distinct levels</text>
+<line x1="870" y1="940" x2="1608" y2="940" stroke="#d7dfdc" stroke-width="1.5" />
+<text x="870" y="970" font-size="18" font-weight="600" fill="#263b49" >R22  Build twice, verify the app, keep a recovery copy.</text>
+<text x="870" y="997" font-size="17" font-weight="400" fill="#4b6970" >R01  Run guide, evidence map and your own code explanation.</text>
+<text x="48" y="1080" font-size="16" font-weight="600" fill="#4b6970" >ESCAPEBOT²  /  Planning board reconstructed from the current project</text>
+<text x="48" y="1105" font-size="15" font-weight="400" fill="#60747a" >Map is schematic. Evidence tasks are a checklist for the final submission.</text>
+</svg>
