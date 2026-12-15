@@ -18,7 +18,6 @@
       "external",
       "defense",
       "levels",
-      "pipeline",
       "secure",
       "profile"
     ],
@@ -119,12 +118,6 @@
         "code": "R15",
         "title": "Three distinct levels or scenarios",
         "evidence": "Deliver three complete, meaningfully different scenarios using shared systems and test each."
-      },
-      {
-        "id": "pipeline",
-        "code": "R22",
-        "title": "Repeatable build and release pipeline",
-        "evidence": "Demonstrate a reproducible build, checks, artifact/version naming and rollback or recovery notes."
       },
       {
         "id": "secure",
