@@ -17,8 +17,6 @@
       "tests",
       "secure",
       "levels",
-      "external",
-      "defense",
       "profile",
       "pipeline"
     ],
@@ -113,18 +111,6 @@
         "code": "R15",
         "title": "Three distinct levels or scenarios",
         "evidence": "Deliver three complete, meaningfully different scenarios using shared systems and test each."
-      },
-      {
-        "id": "external",
-        "code": "R13",
-        "title": "External playtest and revision",
-        "evidence": "Use consented feedback from at least three testers; document problems, fixes and retest evidence."
-      },
-      {
-        "id": "defense",
-        "code": "R14",
-        "title": "Architecture defense and maintenance guide",
-        "evidence": "Individually explain unfamiliar code sections, trace data flow and make a small requested change."
       },
       {
         "id": "profile",
