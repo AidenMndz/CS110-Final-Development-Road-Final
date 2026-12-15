@@ -7,7 +7,11 @@
     "project": "EscapeBot^2",
     "projectDescription": "EscapeBot^2 is a 3D puzzle game for players who enjoy escape rooms. Players explore a space station, collect power cells, and solve switch puzzles to unlock doors. The first 10 playable levels has one robot three power cells, and an exit. Later there is an additional robot added, and the players switch between them to open routes for each other. For my solo project, im developing the game in Unity with C#, designing the levels, and testing each puzzle from start to finish with the help of ChatGPT.",
     "path": "explore",
-    "selected": [],
+    "selected": [
+      "save",
+      "branch",
+      "inventory"
+    ],
     "engine": "Unity / C#",
     "environmentTest": true,
     "gitEvidence": "The Relay Outpost scripts compiled against Unity 6.6 and passed 10 automated gameplay checks. The GitHub commit and remote playthrough still need verification.",
@@ -45,6 +49,24 @@
         "code": "R01",
         "title": "Working project foundation",
         "evidence": "Working source and build (60); authored program logic (35); meaningful tests (20); run guide and evidence map (20); individual explanation (15)."
+      },
+      {
+        "id": "save",
+        "code": "R02",
+        "title": "Save and restore progress",
+        "evidence": "Save meaningful state; close and reopen the program; demonstrate correct restoration and invalid-file handling."
+      },
+      {
+        "id": "branch",
+        "code": "R03",
+        "title": "Branching story or mission state",
+        "evidence": "Demonstrate at least two meaningful outcomes, their conditions and a state-transition test."
+      },
+      {
+        "id": "inventory",
+        "code": "R05",
+        "title": "Inventory or structured collection",
+        "evidence": "Add, remove and inspect structured items. Test limits and invalid actions."
       }
     ],
     "tasks": [],
