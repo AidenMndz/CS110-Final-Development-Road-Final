@@ -14,7 +14,16 @@
       "tests",
       "modular",
       "settings",
-      "dialogue"
+      "dialogue",
+      "levels",
+      "external",
+      "editor",
+      "secure",
+      "release",
+      "sales",
+      "defense",
+      "profile",
+      "pipeline"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -95,6 +104,60 @@
         "code": "R06",
         "title": "Reusable dialogue or interaction system",
         "evidence": "Use data-driven interactions in more than one situation; show how new content can be added."
+      },
+      {
+        "id": "levels",
+        "code": "R15",
+        "title": "Three distinct levels or scenarios",
+        "evidence": "Deliver three complete, meaningfully different scenarios using shared systems and test each."
+      },
+      {
+        "id": "external",
+        "code": "R13",
+        "title": "External playtest and revision",
+        "evidence": "Use consented feedback from at least three testers; document problems, fixes and retest evidence."
+      },
+      {
+        "id": "editor",
+        "code": "R17",
+        "title": "Reusable content authoring tool",
+        "evidence": "Create, validate, save and load original content through a working editor."
+      },
+      {
+        "id": "secure",
+        "code": "R11",
+        "title": "Secure input and data handling",
+        "evidence": "Document threats relevant to the project and test validation, safe error handling and protection of private data."
+      },
+      {
+        "id": "release",
+        "code": "R19",
+        "title": "Public release on an approved platform",
+        "evidence": "Publish an accessible working build, versioned release notes and installation/run instructions on Steam or an approved equivalent. Platform acceptance alone earns no points."
+      },
+      {
+        "id": "sales",
+        "code": "R20",
+        "title": "Front-facing HTML product page",
+        "evidence": "Create an original responsive product page with screenshots, accurate features, credits, accessibility and a working release/download link."
+      },
+      {
+        "id": "defense",
+        "code": "R14",
+        "title": "Architecture defense and maintenance guide",
+        "evidence": "Individually explain unfamiliar code sections, trace data flow and make a small requested change."
+      },
+      {
+        "id": "profile",
+        "code": "R12",
+        "title": "Measure and improve performance",
+        "evidence": "Record a repeatable baseline, identify a measured bottleneck, improve it and compare results."
+      },
+      {
+        "id": "pipeline",
+        "code": "R22",
+        "title": "Repeatable build and release pipeline",
+        "evidence": "Demonstrate a reproducible build, checks, artifact/version naming and rollback or recovery notes."
       }
     ],
     "tasks": [],
