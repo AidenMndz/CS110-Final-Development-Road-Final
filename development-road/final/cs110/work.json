@@ -102,8 +102,86 @@
           "name": "Board 2",
           "color": "#f2c66f",
           "board": {
-            "nodes": [],
-            "edges": [],
+            "nodes": [
+              {
+                "id": "9ea40797-2684-4572-94fd-3b59b4b0d998",
+                "kind": "box",
+                "x": 20,
+                "y": 170,
+                "w": 150,
+                "h": 70,
+                "text": "Goal: working project",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "3735d8bf-2076-4419-a5ae-0b7261ed6708",
+                "kind": "box",
+                "x": 210,
+                "y": 170,
+                "w": 150,
+                "h": 70,
+                "text": "Inputs: code + assets",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "1b38c835-b065-4a74-ac8a-29335ff34547",
+                "kind": "box",
+                "x": 400,
+                "y": 170,
+                "w": 150,
+                "h": 70,
+                "text": "Build: core interaction",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "85a83aac-ddad-4645-8eae-581ce4dac1ad",
+                "kind": "box",
+                "x": 590,
+                "y": 170,
+                "w": 150,
+                "h": 70,
+                "text": "Test: expected behavior",
+                "owner": "",
+                "due": "",
+                "description": ""
+              },
+              {
+                "id": "3c5b4cfa-d441-45a1-8609-7c707369656a",
+                "kind": "box",
+                "x": 780,
+                "y": 170,
+                "w": 150,
+                "h": 70,
+                "text": "Deliver: source + evidence",
+                "owner": "",
+                "due": "",
+                "description": ""
+              }
+            ],
+            "edges": [
+              {
+                "from": "9ea40797-2684-4572-94fd-3b59b4b0d998",
+                "to": "3735d8bf-2076-4419-a5ae-0b7261ed6708"
+              },
+              {
+                "from": "3735d8bf-2076-4419-a5ae-0b7261ed6708",
+                "to": "1b38c835-b065-4a74-ac8a-29335ff34547"
+              },
+              {
+                "from": "1b38c835-b065-4a74-ac8a-29335ff34547",
+                "to": "85a83aac-ddad-4645-8eae-581ce4dac1ad"
+              },
+              {
+                "from": "85a83aac-ddad-4645-8eae-581ce4dac1ad",
+                "to": "3c5b4cfa-d441-45a1-8609-7c707369656a"
+              }
+            ],
             "strokes": []
           }
         }
