@@ -46,8 +46,8 @@
     "evidence": {},
     "dailyDraft": {
       "meeting": "CS110-2026-12-17",
-      "worked": "Today in finishing recording my gameplay so i can finish the",
-      "next": "",
+      "worked": "Today in finishing recording my gameplay so i can finish the one of the last requirements i have. After finishing that I'm going to submit my final product. Today i will turn in my final project: EscapeBot^2.",
+      "next": "The next task i will be doing is getting my project submitted in canvas.",
       "blocker": "",
       "evidence": ""
     },
@@ -134,6 +134,15 @@
         "next": "I will verify the gameplay and evidence in Github, prepare my FINAL code, and submit my project through canvas.",
         "blocker": "",
         "evidence": "https://github.com/AidenMndz/CS110-Final-Development-Road-Final",
+        "tasks": []
+      },
+      {
+        "date": "2026-12-17",
+        "revision": 1,
+        "worked": "Today in finishing recording my gameplay so i can finish the one of the last requirements i have. After finishing that I'm going to submit my final product. Today i will turn in my final project: EscapeBot^2.",
+        "next": "The next task i will be doing is getting my project submitted in canvas.",
+        "blocker": "",
+        "evidence": "",
         "tasks": []
       }
     ]
