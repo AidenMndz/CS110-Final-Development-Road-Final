@@ -12,13 +12,11 @@
       "branch",
       "settings",
       "dialogue",
-      "access",
       "modular",
       "tests",
       "secure",
       "levels",
-      "profile",
-      "pipeline"
+      "profile"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -83,12 +81,6 @@
         "evidence": "Use data-driven interactions in more than one situation; show how new content can be added."
       },
       {
-        "id": "access",
-        "code": "R08",
-        "title": "Accessible controls and interface",
-        "evidence": "Demonstrate keyboard access, readable contrast, clear feedback and one user-tested accessibility improvement."
-      },
-      {
         "id": "modular",
         "code": "R09",
         "title": "Modular architecture",
@@ -117,12 +109,6 @@
         "code": "R12",
         "title": "Measure and improve performance",
         "evidence": "Record a repeatable baseline, identify a measured bottleneck, improve it and compare results."
-      },
-      {
-        "id": "pipeline",
-        "code": "R22",
-        "title": "Repeatable build and release pipeline",
-        "evidence": "Demonstrate a reproducible build, checks, artifact/version naming and rollback or recovery notes."
       }
     ],
     "tasks": [],
