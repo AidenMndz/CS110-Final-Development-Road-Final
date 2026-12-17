@@ -16,6 +16,10 @@
       "tests",
       "secure",
       "levels",
+      "external",
+      "release",
+      "sales",
+      "pipeline",
       "profile"
     ],
     "engine": "Unity / C#",
@@ -41,7 +45,14 @@
       "personal": "",
       "questions": ""
     },
-    "evidence": {},
+    "evidence": {
+      "core": {
+        "result": "",
+        "test": "",
+        "link": "",
+        "done": true
+      }
+    },
     "dailyDraft": {
       "meeting": "CS110-2026-12-17",
       "worked": "Today in finishing recording my gameplay so i can finish the one of the last requirements i have. After finishing that I'm going to submit my final product. Today i will turn in my final project: EscapeBot^2.",
@@ -103,6 +114,30 @@
         "code": "R15",
         "title": "Three distinct levels or scenarios",
         "evidence": "Deliver three complete, meaningfully different scenarios using shared systems and test each."
+      },
+      {
+        "id": "external",
+        "code": "R13",
+        "title": "External playtest and revision",
+        "evidence": "Use consented feedback from at least three testers; document problems, fixes and retest evidence."
+      },
+      {
+        "id": "release",
+        "code": "R19",
+        "title": "Public release on an approved platform",
+        "evidence": "Publish an accessible working build, versioned release notes and installation/run instructions on Steam or an approved equivalent. Platform acceptance alone earns no points."
+      },
+      {
+        "id": "sales",
+        "code": "R20",
+        "title": "Front-facing HTML product page",
+        "evidence": "Create an original responsive product page with screenshots, accurate features, credits, accessibility and a working release/download link."
+      },
+      {
+        "id": "pipeline",
+        "code": "R22",
+        "title": "Repeatable build and release pipeline",
+        "evidence": "Demonstrate a reproducible build, checks, artifact/version naming and rollback or recovery notes."
       },
       {
         "id": "profile",
