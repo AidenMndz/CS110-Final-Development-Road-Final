@@ -11,9 +11,12 @@
       "save",
       "branch",
       "settings",
-      "access",
       "modular",
-      "levels"
+      "tests",
+      "secure",
+      "dialogue",
+      "profile",
+      "external"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -79,22 +82,40 @@
         "evidence": "Provide useful settings, validate changes, save them and demonstrate restoration. This must extend beyond the same progress data."
       },
       {
-        "id": "access",
-        "code": "R08",
-        "title": "Accessible controls and interface",
-        "evidence": "Demonstrate keyboard access, readable contrast, clear feedback and one user-tested accessibility improvement."
-      },
-      {
         "id": "modular",
         "code": "R09",
         "title": "Modular architecture",
         "evidence": "Show a module/class diagram, clear responsibilities and a change made without rewriting unrelated systems."
       },
       {
-        "id": "levels",
-        "code": "R15",
-        "title": "Three distinct levels or scenarios",
-        "evidence": "Deliver three complete, meaningfully different scenarios using shared systems and test each."
+        "id": "tests",
+        "code": "R10",
+        "title": "Automated regression tests",
+        "evidence": "Run meaningful normal, boundary and failure tests. Show a defect the suite detects."
+      },
+      {
+        "id": "secure",
+        "code": "R11",
+        "title": "Secure input and data handling",
+        "evidence": "Document threats relevant to the project and test validation, safe error handling and protection of private data."
+      },
+      {
+        "id": "dialogue",
+        "code": "R06",
+        "title": "Reusable dialogue or interaction system",
+        "evidence": "Use data-driven interactions in more than one situation; show how new content can be added."
+      },
+      {
+        "id": "profile",
+        "code": "R12",
+        "title": "Measure and improve performance",
+        "evidence": "Record a repeatable baseline, identify a measured bottleneck, improve it and compare results."
+      },
+      {
+        "id": "external",
+        "code": "R13",
+        "title": "External playtest and revision",
+        "evidence": "Use consented feedback from at least three testers; document problems, fixes and retest evidence."
       }
     ],
     "tasks": [],
