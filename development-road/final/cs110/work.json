@@ -47,11 +47,35 @@
         {
           "id": "d18bd871-1a79-46e9-b6d0-559b175111ff",
           "kind": "text",
-          "x": 778.2397782397782,
-          "y": 265.386781011781,
+          "x": 604.2966042966043,
+          "y": 12.441528066528008,
           "w": 150,
           "h": 70,
-          "text": "New text",
+          "text": "Concept of EscapeBot^2",
+          "owner": "",
+          "due": "",
+          "description": ""
+        },
+        {
+          "id": "abc488a5-03f0-40cb-9c3a-fdaeb4a4e2dd",
+          "kind": "text",
+          "x": 370.06237006237006,
+          "y": 403.2939189189189,
+          "w": 123.35412335412332,
+          "h": 54.476351351351354,
+          "text": "Puzzle game with story",
+          "owner": "",
+          "due": "",
+          "description": ""
+        },
+        {
+          "id": "b5d49e17-59f9-40a4-affc-b1721efa4116",
+          "kind": "text",
+          "x": 593.9015939015937,
+          "y": 88.6716042966043,
+          "w": 266.8052668052669,
+          "h": 73.18737006237006,
+          "text": "Going to have one bot in the beginning then later on you find the other bot then you",
           "owner": "",
           "due": "",
           "description": ""
@@ -61,6 +85,14 @@
         {
           "from": "45e3a6a4-b118-418a-89b5-9a8bbf8e1924",
           "to": "d18bd871-1a79-46e9-b6d0-559b175111ff"
+        },
+        {
+          "from": "45e3a6a4-b118-418a-89b5-9a8bbf8e1924",
+          "to": "abc488a5-03f0-40cb-9c3a-fdaeb4a4e2dd"
+        },
+        {
+          "from": "45e3a6a4-b118-418a-89b5-9a8bbf8e1924",
+          "to": "b5d49e17-59f9-40a4-affc-b1721efa4116"
         }
       ],
       "strokes": [],
