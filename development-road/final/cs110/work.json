@@ -16,11 +16,12 @@
       "tests",
       "secure",
       "levels",
+      "profile",
       "external",
       "release",
       "sales",
-      "pipeline",
-      "profile"
+      "defense",
+      "pipeline"
     ],
     "engine": "Unity / C#",
     "environmentTest": true,
@@ -116,6 +117,12 @@
         "evidence": "Deliver three complete, meaningfully different scenarios using shared systems and test each."
       },
       {
+        "id": "profile",
+        "code": "R12",
+        "title": "Measure and improve performance",
+        "evidence": "Record a repeatable baseline, identify a measured bottleneck, improve it and compare results."
+      },
+      {
         "id": "external",
         "code": "R13",
         "title": "External playtest and revision",
@@ -134,16 +141,16 @@
         "evidence": "Create an original responsive product page with screenshots, accurate features, credits, accessibility and a working release/download link."
       },
       {
+        "id": "defense",
+        "code": "R14",
+        "title": "Architecture defense and maintenance guide",
+        "evidence": "Individually explain unfamiliar code sections, trace data flow and make a small requested change."
+      },
+      {
         "id": "pipeline",
         "code": "R22",
         "title": "Repeatable build and release pipeline",
         "evidence": "Demonstrate a reproducible build, checks, artifact/version naming and rollback or recovery notes."
-      },
-      {
-        "id": "profile",
-        "code": "R12",
-        "title": "Measure and improve performance",
-        "evidence": "Record a repeatable baseline, identify a measured bottleneck, improve it and compare results."
       }
     ],
     "tasks": [],
