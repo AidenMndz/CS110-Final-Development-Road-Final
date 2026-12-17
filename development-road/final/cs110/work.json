@@ -38,7 +38,7 @@
           "y": 80,
           "w": 400,
           "h": 350,
-          "text": "",
+          "text": "Crew vanished; robots uncover the alien test",
           "owner": "",
           "due": "",
           "description": "",
@@ -51,7 +51,7 @@
           "y": 12.441528066528008,
           "w": 150,
           "h": 70,
-          "text": "Concept of EscapeBot^2",
+          "text": "Two service robots explore a deserted orbital station",
           "owner": "",
           "due": "",
           "description": ""
@@ -59,11 +59,11 @@
         {
           "id": "abc488a5-03f0-40cb-9c3a-fdaeb4a4e2dd",
           "kind": "text",
-          "x": 370.06237006237006,
-          "y": 403.2939189189189,
+          "x": 549.4312167571662,
+          "y": 261.020712167864,
           "w": 123.35412335412332,
           "h": 54.476351351351354,
-          "text": "Puzzle game with story",
+          "text": "Inspect notes to solve sequence puzzles",
           "owner": "",
           "due": "",
           "description": ""
@@ -75,8 +75,8 @@
           "y": 88.6716042966043,
           "w": 266.8052668052669,
           "h": 73.18737006237006,
-          "text": "Going to have one bot in the beginning then later on you find the other bot then you",
-          "owner": "",
+          "text": "Find the second bot; coordinate through glass",
+          "owner": "Aiden Mendoza",
           "due": "",
           "description": ""
         }
