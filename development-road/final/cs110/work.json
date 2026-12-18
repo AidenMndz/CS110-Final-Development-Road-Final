@@ -51,8 +51,8 @@
           "y": 12.441528066528008,
           "w": 150,
           "h": 70,
-          "text": "Two service robots explore a deserted orbital station",
-          "owner": "",
+          "text": "Two robots explore a deserted station",
+          "owner": "Aiden Mendoza",
           "due": "",
           "description": ""
         },
@@ -63,7 +63,7 @@
           "y": 261.020712167864,
           "w": 123.35412335412332,
           "h": 54.476351351351354,
-          "text": "Inspect notes to solve sequence puzzles",
+          "text": "Inspect crew notes for button codes",
           "owner": "",
           "due": "",
           "description": ""
@@ -75,7 +75,7 @@
           "y": 88.6716042966043,
           "w": 266.8052668052669,
           "h": 73.18737006237006,
-          "text": "Find the second bot; coordinate through glass",
+          "text": "Find partner behind glass; sync switches",
           "owner": "Aiden Mendoza",
           "due": "",
           "description": ""
