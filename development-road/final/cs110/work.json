@@ -229,7 +229,7 @@
         "result": "The code is split into a few parts. RelayOutpost handles controls and the screen. Delivery runs the puzzles. OutpostLevel holds level info. EscapeBotProfile saves progress and robot choices. OutpostFacility draws the station and robots.\n\nMy code notes: When I press E, RelayOutpost tells Delivery to interact. Delivery changes the puzzle state, and the screen updates what I see. I also changed Delivery to reuse saved satellite-button positions instead of recalculating them each time.",
         "test": "Expected: cached satellite-button positions match the original formula for every level. Recorded automated checks compare the values across levels and pass. The implementation change is limited to Delivery’s PodPoint calculation; the architecture walkthrough still needs Aiden’s explanation.",
         "link": "Evidence/ARCHITECTURE.md; Assets/RelayOutpost.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; Evidence/GameplayChecks.txt",
-        "done": true
+        "done": false
       },
       "secure": {
         "result": "The game saves progress and robot cosmetics on the computer. It does not use accounts or send personal data online. ProfileValidation checks save values so bad numbers or colors do not break the game.\n\nMy code notes: The checks try out-of-range levels, bad style numbers, invalid colors, and robot numbers. Those automated checks passed. I still need to try a damaged save in the game itself.",
