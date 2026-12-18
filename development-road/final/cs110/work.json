@@ -196,55 +196,55 @@
     },
     "evidence": {
       "core": {
-        "result": "EscapeBot²: Unity 20-sector puzzle game with two robots, linked panels, crew-note clues, dialogue, collectibles, and two finale outcomes. Source, Unity scene, standalone macOS app, run guide, evidence map, and automated model checks are present. Aiden still needs to explain personal code contributions.",
+        "result": "My project is EscapeBot², a Unity puzzle game with two robots and 20 sectors. The repo has the Unity project, a macOS build, instructions, evidence notes, and automated checks. The game video I have only shows Sector 1 so far.\n\nMy code notes: RelayOutpost handles controls, Delivery runs puzzle rules, OutpostLevel stores level setup, and OutpostFacility makes the station and robots. The checks test game rules; the video shows what runs in the game. I still need to explain the code myself.",
         "test": "Expected: gameplay model tests cover normal, boundary, and failure cases; injected missing-cell relay defect is detected. Recorded result: 368 checks passed, and mutation check caught the injected defect. Standalone smoke check reached the menu; gameplay capture covers Sector 1 only.",
         "link": "README.md; Assets/Outpost.unity; Evidence/Verification_2026-12-17.md; Evidence/GameplayChecks.txt; Evidence/MutationChecks.txt; Evidence/Build_v1.2.md; Evidence/Runtime_Demo_2026-12-17.md",
         "done": true
       },
       "tests": {
-        "result": "Automated checks cover 20 sectors, both story outcomes, panels, switching, satellite access, invalid profile values, and cached geometry. A separate mutation run injects a missing-cell relay defect and checks whether the suite detects it.",
+        "result": "I added automated checks for the 20 levels, endings, panels, robot switching, satellite buttons, and invalid save values. I also ran a test with a broken relay rule, and the tests caught it.\n\nMy code notes: Run dotnet run --project Checks/Checks.csproj -p:UseAppHost=false. It reported 368 checks passed. The defect check is in a temporary copy, so it did not change the game files.",
         "test": "Input: run dotnet run --project Checks/Checks.csproj -p:UseAppHost=false; expected all tests pass. Recorded result: 368 checks passed. Input: inject a relay defect in a temporary copy; expected the suite to fail. Observed: Require all cells detected it; the original project remained unchanged.",
         "link": "Checks/Program.cs; Checks/verify-defect.sh; Evidence/GameplayChecks.txt; Evidence/MutationChecks.txt; Evidence/Verification_2026-12-17.md",
         "done": true
       },
       "save": {
-        "result": "EscapeBotProfile stores campaign unlocks and robot customization in Unity PlayerPrefs. ProfileValidation clamps progress and cosmetic indexes and handles invalid color values. The required close/reopen restoration flow has not been captured yet.",
+        "result": "EscapeBotProfile saves my campaign progress and robot choices with PlayerPrefs. ProfileValidation checks values like level and color before using them. I have not recorded a close-and-reopen save test yet.\n\nMy code notes: PlayerPrefs keeps saved values between launches. ProfileValidation fixes or rejects bad values. I still need to save progress, close the game, reopen it, and record whether it restores correctly.",
         "test": "Input: validation checks receive negative/excessive progress and invalid cosmetic/color values; expected values are bounded or normalized. Recorded automated checks pass. Full Unity save-close-reopen restoration remains unverified.",
         "link": "Assets/EscapeBotProfile.cs; Assets/ProfileValidation.cs; Evidence/SECURITY.md; Evidence/GameplayChecks.txt; Evidence/README.md",
         "done": true
       },
       "branch": {
-        "result": "Sector 20 has two designed outcomes: evacuate after powering the relay, or recover the archive by entering the six-tone sequence and carry it through the exit. The project also models incorrect tones and restart behavior. The evidence packet says both outcomes still need a live runtime recording.",
+        "result": "In Sector 20, I planned two endings. One happens after the relay is powered and the robots leave. The other needs the six-tone code to recover the archive first. The automated checks cover both endings and a wrong code. I still need to record both endings in the game.\n\nMy code notes: Delivery keeps track of the relay and code. If the code is right, the archive ending is available. If it is wrong, the game rejects it. The tests check these rules, but I still need a real gameplay video of each ending.",
         "test": "Input: automated gameplay model exercises each ending condition and an incorrect tone; expected distinct outcome states and rejected bad code. Recorded suite covers both endings. Live in-game execution of both endings remains to be recorded.",
         "link": "README.md, The archive campaign; Assets/Delivery.cs; Evidence/GameplayChecks.txt; Evidence/Verification_2026-12-17.md; Evidence/Runtime_Demo_2026-12-17.md (runtime endings outstanding)",
         "done": true
       },
       "settings": {
-        "result": "The Robot Workshop offers separate paint colors and cosmetic selections for Atlas and Ember, stored in the local player profile. The required change-save-restart-restore demonstration is still missing; there is no evidence yet showing restoration beyond campaign progress.",
+        "result": "The Robot Workshop lets me pick colors and cosmetics for Atlas and Ember. EscapeBotProfile saves those choices. I still need to change one, quit the game, and reopen it to show it stayed saved.\n\nMy code notes: PlayerPrefs stores the choices on this computer. The workshop applies them to each robot. I need a video or screenshot after reopening to prove the settings come back.",
         "test": "Input: choose a different robot color or cosmetic, close and reopen the standalone game, and inspect both robots. Expected: the chosen settings return. Observed: the code stores settings, but this manual restart result has not been recorded yet.",
         "link": "Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; README.md (Robot Workshop); Evidence/README.md (manual settings restoration outstanding)",
         "done": true
       },
       "modular": {
-        "result": "The project separates input and interface (RelayOutpost), puzzle state (Delivery), level data and switch effects (OutpostLevel), local profile settings (EscapeBotProfile), and 3D station visuals (OutpostFacility). Evidence includes a module diagram and a focused change record. Aiden still needs to explain the module flow personally.",
+        "result": "The code is split into a few parts. RelayOutpost handles controls and the screen. Delivery runs the puzzles. OutpostLevel holds level info. EscapeBotProfile saves progress and robot choices. OutpostFacility draws the station and robots.\n\nMy code notes: When I press E, RelayOutpost tells Delivery to interact. Delivery changes the puzzle state, and the screen updates what I see. I also changed Delivery to reuse saved satellite-button positions instead of recalculating them each time.",
         "test": "Expected: cached satellite-button positions match the original formula for every level. Recorded automated checks compare the values across levels and pass. The implementation change is limited to Delivery’s PodPoint calculation; the architecture walkthrough still needs Aiden’s explanation.",
         "link": "Evidence/ARCHITECTURE.md; Assets/RelayOutpost.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; Evidence/GameplayChecks.txt",
         "done": true
       },
       "secure": {
-        "result": "The profile stores local campaign and cosmetic preferences only. It uses no accounts, network requests, credentials, or private user records. ProfileValidation clamps progress/style indexes, handles non-finite colors, and rejects invalid robot indexes before saving. Preferences are user-editable, so they are not treated as a security boundary.",
+        "result": "The game saves progress and robot cosmetics on the computer. It does not use accounts or send personal data online. ProfileValidation checks save values so bad numbers or colors do not break the game.\n\nMy code notes: The checks try out-of-range levels, bad style numbers, invalid colors, and robot numbers. Those automated checks passed. I still need to try a damaged save in the game itself.",
         "test": "Input: validation tests provide negative/excessive progress, invalid style indexes, NaN/infinite colors, and invalid robot indexes; expected values are bounded or rejected without array errors. Recorded validation checks pass. A live malformed-PlayerPrefs recovery demonstration is still missing.",
         "link": "Evidence/SECURITY.md; Assets/ProfileValidation.cs; Assets/EscapeBotProfile.cs; Evidence/GameplayChecks.txt; Evidence/Verification_2026-12-17.md",
         "done": true
       },
       "dialogue": {
-        "result": "RadioDialogue and SectorStory provide reusable, data-driven robot conversations and sector logs. The runtime capture includes the opening radio scene and the Sector 1 crew-note interaction. The code structure supports additional log content; a focused demonstration of adding and using new content plus Aiden’s explanation is still needed.",
+        "result": "The game uses RadioDialogue for robot conversations and SectorStory for crew notes. The video shows the opening radio scene and a crew note in Sector 1. I still need to show how I add a new note to the system.\n\nMy code notes: Both interactions use the same dialogue setup, but show different text. I can add more story text without making a whole new interaction system. The video does not show me adding new text yet.",
         "test": "Input: start a radio exchange, then inspect the Sector 1 crew paper; expected: each context shows its own text/interaction. The recorded demo shows the opening dialogue and the sector note. A separate demonstration of adding a new data entry is not recorded.",
         "link": "Assets/RadioDialogue.cs; Assets/SectorStory.cs; Evidence/Runtime_Demo_2026-12-17.md; Evidence/EscapeBot2_Gameplay_Demo_2026-12-17.mp4",
         "done": true
       },
       "profile": {
-        "result": "The measured bottleneck was repeated trigonometric calculation of fixed satellite-button positions. Delivery now caches valid positions once per instance. A same-machine .NET microbenchmark reports a median drop from 21.577 ms to 3.680 ms, about 82.9%; this is not a Unity frame-rate measurement.",
+        "result": "The satellite buttons used to recalculate their positions a lot. I changed the code so Delivery saves those positions and reuses them. The .NET benchmark went from 21.577 ms to 3.680 ms. This is not a Unity frame-rate test.\n\nMy code notes: The benchmark ran the old and new code with the same inputs. The results matched, and the new version took less time. I would still need a Unity performance test to say what it does to the game's frame rate.",
         "test": "Input: run two warmups and seven samples of 2,000,000 level-20 PodPoint calls on baseline and optimized code; expected equal checksums and lower optimized median. Recorded: checksums matched; medians were 21.577 ms before and 3.680 ms after. Unity frame timing remains unmeasured.",
         "link": "Evidence/PERFORMANCE.md; Performance/Program.cs; Performance/run-comparison.sh; Evidence/PerformanceBefore.txt; Evidence/PerformanceAfter.txt; Assets/Delivery.cs",
         "done": true
