@@ -902,7 +902,13 @@ internal sealed class OutpostFacility
 
     private static Material Surface(Color color, bool emissive = false)
     {
-        var material = new Material(Shader.Find("Standard")) { color = color };
+        // Shader.Find("Standard") can return null in a stripped standalone player.
+        // Keeping this shader under Resources guarantees the runtime-created materials
+        // can load it in both the editor and the built app.
+        Shader shader = Resources.Load<Shader>("StationSurface");
+        if (shader == null)
+            throw new System.InvalidOperationException("Missing Resources/StationSurface.shader");
+        var material = new Material(shader) { color = color };
         material.SetFloat("_Glossiness", 0.28f);
         if (emissive)
         {
