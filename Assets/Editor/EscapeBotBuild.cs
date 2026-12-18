@@ -18,7 +18,7 @@ internal static class EscapeBotBuild
     {
         string output = Environment.GetEnvironmentVariable("ESCAPEBOT_BUILD_OUTPUT");
         if (string.IsNullOrWhiteSpace(output))
-            output = "Builds/EscapeBot2-v1.1-mac.app";
+            output = "Builds/EscapeBot2-v1.2-mac.app";
 
         Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(output)));
         var options = new BuildPlayerOptions
