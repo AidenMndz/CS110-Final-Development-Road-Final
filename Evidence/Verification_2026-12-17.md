@@ -22,13 +22,7 @@ Result: exit code 0. The baseline passed 368 checks. The script injected a defec
 
 ## Versioned macOS build
 
-Command:
-
-```sh
-bash Tools/build-macos.sh v1.2
-```
-
-Result: no player build was produced. Unity Package Manager stopped before project import completed with `listen EPERM` while opening its `/tmp/Unity-Upm-*.sock` socket. This run verifies the automated checks and defect detection, but does not verify a playable macOS build.
+The command-line build attempt stopped before project import because Unity Package Manager could not open its `/tmp/Unity-Upm-*.sock` socket (`listen EPERM`). I then built v1.2 from the open Unity Editor using `EscapeBot2 > Build Versioned macOS Player`. The Editor build succeeded and the standalone app launched to its sector menu with the new logo. See `Evidence/Build_v1.2.md` for the smoke-check scope and known limitations.
 
 ## Manual evidence still needed
 
