@@ -37,6 +37,7 @@ public sealed class RelayOutpost : MonoBehaviour
     private GUIStyle textStyle;
     private GUIStyle markerStyle;
     private GUIStyle detailStyle;
+    private Texture2D logo;
     private OutpostFacility facility;
     private Camera view;
     private SectorBackdrop backdrop;
@@ -56,6 +57,7 @@ public sealed class RelayOutpost : MonoBehaviour
         profile = new EscapeBotProfile();
         facility = new OutpostFacility(view, profile);
         wheel = MakeWheel();
+        logo = Resources.Load<Texture2D>("EscapeBotLogo");
         backdrop = new SectorBackdrop(view);
         radio = new RadioDialogue(gameObject);
         facility.Update(delivery);
@@ -406,8 +408,10 @@ public sealed class RelayOutpost : MonoBehaviour
 
         if (!workshop)
         {
-            GUI.Label(new Rect(105, 102, 570, 22), openingLog, textStyle);
-            GUI.Label(new Rect(105, 126, 480, 28), $"{profile.Cleared} of {OutpostLevel.Count} sectors cleared", textStyle);
+            if (logo != null)
+                GUI.DrawTexture(new Rect(510, 49, 195, 112), logo, ScaleMode.ScaleToFit, true);
+            GUI.Label(new Rect(105, 102, 390, 22), openingLog, textStyle);
+            GUI.Label(new Rect(105, 126, 390, 28), $"{profile.Cleared} of {OutpostLevel.Count} sectors cleared", textStyle);
             if (GUI.Button(new Rect(105, 169, 171, 37), "Resume"))
             {
                 menu = false;
