@@ -328,6 +328,34 @@
         "blocker": "",
         "evidence": "",
         "tasks": []
+      },
+      {
+        "date": "2026-12-17",
+        "revision": 2,
+        "worked": "Today in finishing recording my gameplay so i can finish the one of the last requirements i have. After finishing that I'm going to submit my final product. Today i will turn in my final project: EscapeBot^2.",
+        "next": "The next task i will be doing is getting my project submitted in canvas.",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Build: robot controls, clues, and station puzzles",
+            "due": "2026-12-18T16:08",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Test: regression suite and three real playtests",
+            "due": "2026-12-18T16:11",
+            "done": false,
+            "result": ""
+          },
+          {
+            "title": "Deliver: verify evidence and submit final codes",
+            "due": "2026-12-18T16:12",
+            "done": false,
+            "result": ""
+          }
+        ]
       }
     ]
   },
