@@ -36,7 +36,10 @@ internal sealed class SectorBackdrop
         var renderer = backdrop.GetComponent<MeshRenderer>();
         renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         renderer.receiveShadows = false;
-        material = new Material(Shader.Find("Unlit/Texture"));
+        Shader backdropShader = Resources.Load<Shader>("StationBackdrop");
+        if (backdropShader == null)
+            throw new System.InvalidOperationException("Missing Resources/StationBackdrop.shader");
+        material = new Material(backdropShader);
         renderer.sharedMaterial = material;
     }
 
