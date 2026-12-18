@@ -196,9 +196,39 @@
     },
     "evidence": {
       "core": {
-        "result": "",
-        "test": "",
-        "link": "",
+        "result": "EscapeBot²: Unity 20-sector puzzle game with two robots, linked panels, crew-note clues, dialogue, collectibles, and two finale outcomes. Source, Unity scene, standalone macOS app, run guide, evidence map, and automated model checks are present. Aiden still needs to explain personal code contributions.",
+        "test": "Expected: gameplay model tests cover normal, boundary, and failure cases; injected missing-cell relay defect is detected. Recorded result: 368 checks passed, and mutation check caught the injected defect. Standalone smoke check reached the menu; gameplay capture covers Sector 1 only.",
+        "link": "README.md; Assets/Outpost.unity; Evidence/Verification_2026-12-17.md; Evidence/GameplayChecks.txt; Evidence/MutationChecks.txt; Evidence/Build_v1.2.md; Evidence/Runtime_Demo_2026-12-17.md",
+        "done": true
+      },
+      "tests": {
+        "result": "Automated checks cover 20 sectors, both story outcomes, panels, switching, satellite access, invalid profile values, and cached geometry. A separate mutation run injects a missing-cell relay defect and checks whether the suite detects it.",
+        "test": "Input: run dotnet run --project Checks/Checks.csproj -p:UseAppHost=false; expected all tests pass. Recorded result: 368 checks passed. Input: inject a relay defect in a temporary copy; expected the suite to fail. Observed: Require all cells detected it; the original project remained unchanged.",
+        "link": "Checks/Program.cs; Checks/verify-defect.sh; Evidence/GameplayChecks.txt; Evidence/MutationChecks.txt; Evidence/Verification_2026-12-17.md",
+        "done": true
+      },
+      "save": {
+        "result": "EscapeBotProfile stores campaign unlocks and robot customization in Unity PlayerPrefs. ProfileValidation clamps progress and cosmetic indexes and handles invalid color values. The required close/reopen restoration flow has not been captured yet.",
+        "test": "Input: validation checks receive negative/excessive progress and invalid cosmetic/color values; expected values are bounded or normalized. Recorded automated checks pass. Full Unity save-close-reopen restoration remains unverified.",
+        "link": "Assets/EscapeBotProfile.cs; Assets/ProfileValidation.cs; Evidence/SECURITY.md; Evidence/GameplayChecks.txt; Evidence/README.md (manual save/reopen check outstanding)",
+        "done": true
+      },
+      "branch": {
+        "result": "Sector 20 has two designed outcomes: evacuate after powering the relay, or recover the archive by entering the six-tone sequence and carry it through the exit. The project also models incorrect tones and restart behavior. The evidence packet says both outcomes still need a live runtime recording.",
+        "test": "Input: automated gameplay model exercises each ending condition and an incorrect tone; expected distinct outcome states and rejected bad code. Recorded suite covers both endings. Live in-game execution of both endings remains to be recorded.",
+        "link": "README.md, The archive campaign; Assets/Delivery.cs; Evidence/GameplayChecks.txt; Evidence/Verification_2026-12-17.md; Evidence/Runtime_Demo_2026-12-17.md (runtime endings outstanding)",
+        "done": true
+      },
+      "settings": {
+        "result": "The Robot Workshop offers separate paint colors and cosmetic selections for Atlas and Ember, stored in the local player profile. The required change-save-restart-restore demonstration is still missing; there is no evidence yet showing restoration beyond campaign progress.",
+        "test": "Input: choose a different robot color or cosmetic, close and reopen the standalone game, and inspect both robots. Expected: the chosen settings return. Observed: the code stores settings, but this manual restart result has not been recorded yet.",
+        "link": "Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; README.md (Robot Workshop); Evidence/README.md (manual settings restoration outstanding)",
+        "done": true
+      },
+      "modular": {
+        "result": "The project separates input and interface (RelayOutpost), puzzle state (Delivery), level data and switch effects (OutpostLevel), local profile settings (EscapeBotProfile), and 3D station visuals (OutpostFacility). Evidence includes a module diagram and a focused change record. Aiden still needs to explain the module flow personally.",
+        "test": "Expected: cached satellite-button positions match the original formula for every level. Recorded automated checks compare the values across levels and pass. The implementation change is limited to Delivery’s PodPoint calculation; the architecture walkthrough still needs Aiden’s explanation.",
+        "link": "Evidence/ARCHITECTURE.md; Assets/RelayOutpost.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; Evidence/GameplayChecks.txt",
         "done": false
       }
     },
