@@ -2,7 +2,7 @@
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 unity="${UNITY_BIN:-/Applications/Unity/Hub/Editor/6000.7.0f1/Unity.app/Contents/MacOS/Unity}"
-version="${1:-v1.1}"
+version="${1:-v1.2}"
 if [[ ! "$version" =~ ^[a-zA-Z0-9._-]+$ ]]; then
   echo "Use a version such as v1.1" >&2
   exit 2
