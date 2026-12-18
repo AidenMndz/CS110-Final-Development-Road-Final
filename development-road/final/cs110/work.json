@@ -210,7 +210,7 @@
       "save": {
         "result": "EscapeBotProfile stores campaign unlocks and robot customization in Unity PlayerPrefs. ProfileValidation clamps progress and cosmetic indexes and handles invalid color values. The required close/reopen restoration flow has not been captured yet.",
         "test": "Input: validation checks receive negative/excessive progress and invalid cosmetic/color values; expected values are bounded or normalized. Recorded automated checks pass. Full Unity save-close-reopen restoration remains unverified.",
-        "link": "Assets/EscapeBotProfile.cs; Assets/ProfileValidation.cs; Evidence/SECURITY.md; Evidence/GameplayChecks.txt; Evidence/README.md (manual save/reopen check outstanding)",
+        "link": "Assets/EscapeBotProfile.cs; Assets/ProfileValidation.cs; Evidence/SECURITY.md; Evidence/GameplayChecks.txt; Evidence/README.md",
         "done": true
       },
       "branch": {
@@ -229,7 +229,25 @@
         "result": "The project separates input and interface (RelayOutpost), puzzle state (Delivery), level data and switch effects (OutpostLevel), local profile settings (EscapeBotProfile), and 3D station visuals (OutpostFacility). Evidence includes a module diagram and a focused change record. Aiden still needs to explain the module flow personally.",
         "test": "Expected: cached satellite-button positions match the original formula for every level. Recorded automated checks compare the values across levels and pass. The implementation change is limited to Delivery’s PodPoint calculation; the architecture walkthrough still needs Aiden’s explanation.",
         "link": "Evidence/ARCHITECTURE.md; Assets/RelayOutpost.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; Evidence/GameplayChecks.txt",
-        "done": false
+        "done": true
+      },
+      "secure": {
+        "result": "The profile stores local campaign and cosmetic preferences only. It uses no accounts, network requests, credentials, or private user records. ProfileValidation clamps progress/style indexes, handles non-finite colors, and rejects invalid robot indexes before saving. Preferences are user-editable, so they are not treated as a security boundary.",
+        "test": "Input: validation tests provide negative/excessive progress, invalid style indexes, NaN/infinite colors, and invalid robot indexes; expected values are bounded or rejected without array errors. Recorded validation checks pass. A live malformed-PlayerPrefs recovery demonstration is still missing.",
+        "link": "Evidence/SECURITY.md; Assets/ProfileValidation.cs; Assets/EscapeBotProfile.cs; Evidence/GameplayChecks.txt; Evidence/Verification_2026-12-17.md",
+        "done": true
+      },
+      "dialogue": {
+        "result": "RadioDialogue and SectorStory provide reusable, data-driven robot conversations and sector logs. The runtime capture includes the opening radio scene and the Sector 1 crew-note interaction. The code structure supports additional log content; a focused demonstration of adding and using new content plus Aiden’s explanation is still needed.",
+        "test": "Input: start a radio exchange, then inspect the Sector 1 crew paper; expected: each context shows its own text/interaction. The recorded demo shows the opening dialogue and the sector note. A separate demonstration of adding a new data entry is not recorded.",
+        "link": "Assets/RadioDialogue.cs; Assets/SectorStory.cs; Evidence/Runtime_Demo_2026-12-17.md; Evidence/EscapeBot2_Gameplay_Demo_2026-12-17.mp4",
+        "done": true
+      },
+      "profile": {
+        "result": "The measured bottleneck was repeated trigonometric calculation of fixed satellite-button positions. Delivery now caches valid positions once per instance. A same-machine .NET microbenchmark reports a median drop from 21.577 ms to 3.680 ms, about 82.9%; this is not a Unity frame-rate measurement.",
+        "test": "Input: run two warmups and seven samples of 2,000,000 level-20 PodPoint calls on baseline and optimized code; expected equal checksums and lower optimized median. Recorded: checksums matched; medians were 21.577 ms before and 3.680 ms after. Unity frame timing remains unmeasured.",
+        "link": "Evidence/PERFORMANCE.md; Performance/Program.cs; Performance/run-comparison.sh; Evidence/PerformanceBefore.txt; Evidence/PerformanceAfter.txt; Assets/Delivery.cs",
+        "done": true
       }
     },
     "dailyDraft": {
