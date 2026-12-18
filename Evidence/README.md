@@ -1,42 +1,45 @@
 # Evidence map
 
-| Requirement | Existing evidence | Remaining verification |
-|---|---|---|
-| R01 | README.md, Assets/Outpost.unity, gameplay code, GameplayChecks.txt | Run in Unity and explain your own contributions |
-| R02 | Assets/EscapeBotProfile.cs, ProfileValidation.cs, validation tests | Close and reopen Unity or the player to show restored progress |
-| R03 | Assets/ArchiveRescue.cs, Delivery.cs, ending tests | Show both endings in the game |
-| R04 | Assets/EscapeBotProfile.cs, validation tests | Show saved cosmetics after restarting |
-| R06 | Assets/RadioDialogue.cs, SectorStory.cs, Delivery.cs | Show dialogue and switches in the game |
-| R08 | Keyboard controls and hints in RelayOutpost.cs | Get real user feedback, make an accessibility improvement and retest |
-| R09 | ARCHITECTURE.md and the change in Delivery.cs | Review the diagram and explain the data flow |
-| R10 | GameplayChecks.txt, MutationChecks.txt, Checks/verify-defect.sh | Demonstrate the test results if requested |
-| R11 | SECURITY.md and validation tests | Verify save integration in Unity |
-| R12 | PERFORMANCE.md, PerformanceBefore.txt, PerformanceAfter.txt | Explain the benchmark and its limits |
-| R15 | GameplayChecks.txt, Assets/OutpostLevel.cs | Show levels 1, 2 and 20 in Unity |
-| R22 | Tools/build-macos.sh, Assets/Editor/EscapeBotBuild.cs, BuildAttempt.txt | Produce and verify versioned builds; document recovery |
+Last reported selected scope: R01–R04, R06, and R09–R13. Confirm the saved selection in the course portal before relying on this list. The three-person external playtest (R13) is still for the student to complete with real, consenting testers; do not invent tester feedback.
 
-## Code walkthrough
+| Status | Requirement | Evidence now present | Still needed |
+|---|---|---|---|
+| 🟡 | R01 — working project foundation | Unity source, scene, automated checks, and a local Unity runtime demo | Explain personal code contributions; instructor assesses the project |
+| 🟡 | R02 — save and restore progress | Profile persistence code and validation checks | Save, close/reopen the game, and show restored progress |
+| 🟡 | R03 — branching story or mission state | Two modeled outcomes and automated state tests | Trigger and record both outcomes in the running game |
+| 🟡 | R04 — settings that persist | Robot customization settings and validation checks | Change a setting, restart, and show it restored |
+| 🟡 | R06 — reusable dialogue or interaction system | Data-driven dialogue code; runtime dialogue appears in the local demo | Demonstrate it in more than one situation and explain how new content is added |
+| 🟡 | R09 — modular architecture | ARCHITECTURE.md and modular source change | Walk through class responsibilities and explain the change |
+| 🟢 | R10 — automated regression tests | GameplayChecks.txt, MutationChecks.txt, and Checks/verify-defect.sh; 368 checks pass and the injected relay defect is caught | Be ready to explain the test run and detected defect |
+| 🟡 | R11 — secure input and data handling | SECURITY.md and profile validation tests | Explain threats and show safe handling in the running game |
+| 🟡 | R12 — measure and improve performance | PERFORMANCE.md and before/after benchmark results | Explain the repeatable method, measured change, and benchmark limits |
+| 🔴 | R13 — external playtest and revision | No tester evidence recorded | Get feedback from three real testers, document a problem and fix, then retest; check with the instructor whether family members qualify |
+
+## Runtime recording
+
+The 118-second Unity Editor Play Mode capture was saved in the local project's Evidence folder as `EscapeBot2_Gameplay_Demo_2026-12-17.mp4`. It shows the workshop, sector 1 gameplay, crew-note inspection, power-cell counter, station posters, and dialogue. The large video file is local and is not attached to this GitHub repository. The current game source and Unity scene are present in this repository.
+
+## Build status
+
+The game was observed running in Unity Editor Play Mode. No standalone macOS player has been produced or verified. The earlier batch build stopped before player build due to Unity Package Manager IPC errors; see BuildAttempt.txt. Do not describe this as a successful release build.
+
+## Code walkthrough prompts
 
 1. Trace E from RelayOutpost.Update to Delivery.Activate.
-2. Find the cell and authorization checks in Delivery. Explain what happens
-   when the player attempts to activate the relay early.
-3. Trace a panel effect from OutpostLevel.Effect to the changed light state.
-4. Explain how EscapeBotProfile uses ProfileValidation before storing values.
-5. Compare the original and cached PodPoint implementations using the
-   performance evidence. Explain the memory and startup tradeoff.
+2. Find the cell and authorization checks in Delivery. Explain an early relay attempt.
+3. Trace a panel effect from OutpostLevel.Effect to the light state.
+4. Explain how EscapeBotProfile uses ProfileValidation before saving.
+5. Compare the original and cached PodPoint implementations using the performance evidence.
 
-Use these prompts to prepare your own explanation of the code and accurately
-describe your contributions and any assistance used.
+Use these prompts to prepare your own explanation and accurately describe your contributions and assistance.
 
-## Reproduce
+## Reproduce automated checks
 
-Run `dotnet run --project Checks/Checks.csproj -p:UseAppHost=false` from the
-project root. Run `bash Checks/verify-defect.sh` for the isolated mutation test.
-The mutation script changes only a temporary copy.
+From the project root:
 
-For a macOS player, close the project in Unity and run
-`bash Tools/build-macos.sh v1.2` with Unity 6000.7.0f1 and macOS build support.
-Set UNITY_BIN if Unity is installed elsewhere. Build another version using a
-different version name. Open each app and check the menu and first sector.
-Keep the earlier working app for recovery. If a new build fails, use the
-previous app or rebuild the earlier Git commit with its matching Unity version.
+```sh
+dotnet run --project Checks/Checks.csproj -p:UseAppHost=false
+bash Checks/verify-defect.sh
+```
+
+The mutation script works on a temporary copy. The build script is documented in Tools/build-macos.sh; a standalone app must be built and opened before claiming release verification.
