@@ -17,11 +17,11 @@ Last reported selected scope: R01–R04, R06, and R09–R13. Confirm the saved s
 
 ## Runtime recording
 
-`EscapeBot2_Gameplay_Demo_2026-12-17.mp4` is a local evidence file. It shows the workshop, sector 1 gameplay, crew-note inspection, power-cell counter, station posters, and dialogue. See `Runtime_Demo_2026-12-17.md` for timestamps and limits.
+`EscapeBot2_Gameplay_Demo_2026-12-17.mp4` is described in the local evidence record; the video itself is not stored in this repository. It shows the workshop, sector 1 gameplay, crew-note inspection, power-cell counter, station posters, and dialogue. See `Runtime_Demo_2026-12-17.md` for limits. Use `Manual_Runtime_Checklist.md` to capture the remaining live demonstrations.
 
 ## Build status
 
-The game was observed running in Unity Editor Play Mode. No standalone macOS player has been produced or verified. The earlier batch build stopped before player build due to Unity Package Manager IPC errors; see `BuildAttempt.txt`. Do not describe this as a successful release build.
+The command-line build attempt stopped before project import because of a Unity Package Manager IPC error; see `BuildAttempt.txt`. A separate v1.2 build from the Unity Editor succeeded and launched to the sector menu. See `Build_v1.2.md` for the launch smoke-check scope. This does not verify every sector or ending.
 
 ## Code walkthrough prompts
 
@@ -48,3 +48,8 @@ The mutation script works on a temporary copy. The build script is documented in
 ## Standalone build
 
 `Build_v1.2.md` records the successful Unity Editor macOS build and launch smoke check for v1.2. The downloadable `.app` and `.zip` are in the local `Builds/` folder; those generated binaries are not stored in this source repository.
+
+
+## Playtest materials
+
+`External_Playtest_Form_Template.md` has a ready-to-copy Google Forms questionnaire and an evidence log. Three people must complete the playtest themselves; record only their actual responses. Confirm with the instructor whether family testers qualify.
