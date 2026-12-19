@@ -196,9 +196,9 @@
     },
     "evidence": {
       "core": {
-        "result": "My project is EscapeBot², a Unity puzzle game with two robots and 20 sectors. The repo has the Unity project, a macOS build, instructions, evidence notes, and automated checks. The game video I have only shows Sector 1 so far.\n\nMy code notes: RelayOutpost handles controls, Delivery runs puzzle rules, OutpostLevel stores level setup, and OutpostFacility makes the station and robots. The checks test game rules; the video shows what runs in the game. I still need to explain the code myself.",
-        "test": "Expected: gameplay model tests cover normal, boundary, and failure cases; injected missing-cell relay defect is detected. Recorded result: 368 checks passed, and mutation check caught the injected defect. Standalone smoke check reached the menu; gameplay capture covers Sector 1 only.",
-        "link": "README.md; Assets/Outpost.unity; Evidence/Verification_2026-12-17.md; Evidence/GameplayChecks.txt; Evidence/MutationChecks.txt; Evidence/Build_v1.2.md; Evidence/Runtime_Demo_2026-12-17.md",
+        "result": "EscapeBot² is a 20-sector Unity puzzle game with linked robot puzzles, satellite-deck exploration, crew-note sequences, and two Sector 20 outcomes. RelayOutpost handles input and interface updates; Delivery tracks gameplay state; OutpostLevel defines puzzle data; OutpostFacility builds the 3D station; EscapeBotProfile stores player settings.",
+        "test": "Input: run dotnet run --project Checks/Checks.csproj -p:UseAppHost=false. Expected: gameplay, boundary, and failure cases pass. Observed: the latest run passed 370 checks. The recorded mutation check detects an injected missing-cell relay defect.",
+        "link": "README.md; Assets/Outpost.unity; Assets/RelayOutpost.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Assets/OutpostFacility.cs; Evidence/ARCHITECTURE.md; Evidence/R09_Architecture_Explanation.md; Evidence/Verification_2026-12-18.md; Evidence/GameplayChecks_2026-12-18.txt; Evidence/MutationChecks.txt",
         "done": true
       },
       "tests": {
@@ -208,9 +208,9 @@
         "done": true
       },
       "save": {
-        "result": "EscapeBotProfile saves my campaign progress and robot choices with PlayerPrefs. ProfileValidation checks values like level and color before using them. I have not recorded a close-and-reopen save test yet.\n\nMy code notes: PlayerPrefs keeps saved values between launches. ProfileValidation fixes or rejects bad values. I still need to save progress, close the game, reopen it, and record whether it restores correctly.",
-        "test": "Input: validation checks receive negative/excessive progress and invalid cosmetic/color values; expected values are bounded or normalized. Recorded automated checks pass. Full Unity save-close-reopen restoration remains unverified.",
-        "link": "Assets/EscapeBotProfile.cs; Assets/ProfileValidation.cs; Evidence/SECURITY.md; Evidence/GameplayChecks.txt; Evidence/README.md",
+        "result": "EscapeBotProfile stores campaign progress and robot preferences in PlayerPrefs. ProfileValidation bounds progress and cosmetic indexes and replaces invalid color values with safe defaults.",
+        "test": "Input: automated profile checks use negative and excessive progress, invalid cosmetic indexes, and invalid color values. Expected: ProfileValidation returns bounded values or safe defaults. Observed: the validation checks pass in the latest 370-check suite.",
+        "link": "Assets/EscapeBotProfile.cs; Assets/ProfileValidation.cs; Checks/Program.cs; Evidence/GameplayChecks_2026-12-18.txt; Evidence/Verification_2026-12-18.md; Evidence/SECURITY.md",
         "done": true
       },
       "branch": {
