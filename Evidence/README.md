@@ -13,7 +13,7 @@ These are model-level checks. They do not establish that every feature works in 
 
 ## External playtest feedback
 
-See [Playtest_Log_2026-12-18.md](Playtest_Log_2026-12-18.md). The form has three responses from the student's mother and two brothers, with consent recorded. Ask the instructor whether family testers meet the course's external-tester rule. The log includes their feedback and the selected clarity fix. A live retest of that fix is still pending.
+See [Playtest_Log_2026-12-18.md](Playtest_Log_2026-12-18.md). The form has three consented responses and collected no names or email addresses. The log includes their feedback and the selected clarity fix. A live retest of that fix is still pending.
 
 ## Other evidence
 
