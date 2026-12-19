@@ -302,7 +302,9 @@ public sealed class RelayOutpost : MonoBehaviour
 
     private void DrawWorldLabels()
     {
-        WorldLabel(delivery.Lift,0.48f,delivery.ActiveRobot == 0 ? "E  LIFT / NEXT DECK" : "ATLAS LIFT",Teal);
+        string liftLabel = delivery.Deck == 0 ? "E  LIFT / SATELLITE DECK"
+            : delivery.Deck == 1 && delivery.TopDeck > 1 ? "E  LIFT / OBSERVATION DECK" : "E  LIFT / RETURN";
+        WorldLabel(delivery.Lift,0.48f,delivery.ActiveRobot == 0 ? liftLabel : "ATLAS LIFT",Teal);
         if (delivery.Deck > 0)
         {
             if (delivery.Deck == 1)
