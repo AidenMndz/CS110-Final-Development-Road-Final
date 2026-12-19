@@ -1,0 +1,370 @@
+PASS First-time players are told the lift reaches the satellite deck
+PASS Reject activation from spawn
+PASS Require all cells
+PASS Collect cell 1 once
+PASS Collect cell 2 once
+PASS Collect cell 3 once
+PASS Lift explains where to find remaining cells
+PASS Satellite rack stays locked before switching
+PASS Sector 1 powers its satellite
+PASS Closed gate blocks exit
+PASS Restored relay opens gate
+PASS Repeat activation keeps gate open
+PASS Exit ends delivery and stops movement
+PASS Restart clears mission state
+PASS Leaving without decoding evacuates without the archive
+PASS An incorrect tone does not recover the archive
+PASS Decoding the six-tone signal produces the recovered archive ending
+PASS Tuning after recovery preserves the archive
+PASS Level 2 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 2 powers its satellite
+PASS Level 2 starts locked
+PASS Level 2 blocks the secured cell
+PASS Level 2 has a valid switch solution
+PASS Level 2 panel A has the displayed effect
+PASS Level 2 opens security after all lights turn on
+PASS Level 2 powers the relay
+PASS Level 2 is playable from spawn to exit
+PASS Level 3 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 3 powers its satellite
+PASS Level 3 starts locked
+PASS Level 3 blocks the secured cell
+PASS Level 3 has a valid switch solution
+PASS Level 3 panel A has the displayed effect
+PASS Level 3 panel B has the displayed effect
+PASS Level 3 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 3 powers the relay
+PASS Level 3 is playable from spawn to exit
+PASS Level 4 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 4 powers its satellite
+PASS Level 4 starts locked
+PASS Level 4 blocks the secured cell
+PASS Level 4 has a valid switch solution
+PASS Level 4 panel A has the displayed effect
+PASS Level 4 panel B has the displayed effect
+PASS Level 4 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 4 powers the relay
+PASS Level 4 is playable from spawn to exit
+PASS Level 5 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 5 powers its satellite
+PASS Level 5 starts locked
+PASS Level 5 blocks the secured cell
+PASS Level 5 has a valid switch solution
+PASS Level 5 panel A has the displayed effect
+PASS Level 5 panel C has the displayed effect
+PASS Level 5 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 5 powers the relay
+PASS Level 5 is playable from spawn to exit
+PASS Level 6 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 6 powers its satellite
+PASS Level 6 starts locked
+PASS Level 6 blocks the secured cell
+PASS Level 6 has a valid switch solution
+PASS Level 6 panel A has the displayed effect
+PASS Level 6 panel B has the displayed effect
+PASS Level 6 panel C has the displayed effect
+PASS Level 6 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 6 powers the relay
+PASS Level 6 is playable from spawn to exit
+PASS Level 7 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 7 powers its satellite
+PASS Level 7 starts locked
+PASS Level 7 blocks the secured cell
+PASS Level 7 has a valid switch solution
+PASS Level 7 panel A has the displayed effect
+PASS Level 7 panel C has the displayed effect
+PASS Level 7 panel D has the displayed effect
+PASS Level 7 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 7 powers the relay
+PASS Level 7 is playable from spawn to exit
+PASS Level 8 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 8 powers its satellite
+PASS Level 8 reaches deck 3
+PASS Level 8 starts locked
+PASS Level 8 blocks the secured cell
+PASS Level 8 has a valid switch solution
+PASS Level 8 panel A has the displayed effect
+PASS Level 8 panel B has the displayed effect
+PASS Level 8 panel C has the displayed effect
+PASS Level 8 panel D has the displayed effect
+PASS Level 8 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 8 powers the relay
+PASS Level 8 is playable from spawn to exit
+PASS Level 9 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 9 powers its satellite
+PASS Level 9 reaches deck 3
+PASS Level 9 starts locked
+PASS Level 9 blocks the secured cell
+PASS Level 9 has a valid switch solution
+PASS Level 9 panel A has the displayed effect
+PASS Level 9 panel B has the displayed effect
+PASS Level 9 panel C has the displayed effect
+PASS Level 9 panel D has the displayed effect
+PASS Level 9 panel E has the displayed effect
+PASS Level 9 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 9 powers the relay
+PASS Level 9 is playable from spawn to exit
+PASS Level 10 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 10 powers its satellite
+PASS Level 10 reaches deck 3
+PASS Level 10 starts locked
+PASS Level 10 blocks the secured cell
+PASS Level 10 has a valid switch solution
+PASS Level 10 panel A has the displayed effect
+PASS Level 10 panel B has the displayed effect
+PASS Level 10 panel C has the displayed effect
+PASS Level 10 panel D has the displayed effect
+PASS Level 10 panel E has the displayed effect
+PASS Level 10 opens security after all lights turn on
+PASS Wrong seal resets terminal
+PASS Level 10 powers the relay
+PASS Level 10 is playable from spawn to exit
+PASS Level 11 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 11 powers its satellite
+PASS Level 11 reaches deck 3
+PASS Level 11: two sealed chambers
+PASS Level 11: partition blocks crossover
+PASS Level 11: Atlas opens Ember's door
+PASS Level 11: robot switch preserves position
+PASS Level 11: Ember opens Atlas's door
+PASS Level 11: all linked lights unlock the vault
+PASS Level 11: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 11: Atlas powers the exit
+PASS Level 11: campaign puzzle clears
+PASS Level 12 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 12 powers its satellite
+PASS Level 12 reaches deck 3
+PASS Level 12: two sealed chambers
+PASS Level 12: partition blocks crossover
+PASS Level 12: Atlas opens Ember's door
+PASS Level 12: robot switch preserves position
+PASS Level 12: Ember opens Atlas's door
+PASS Level 12: all linked lights unlock the vault
+PASS Level 12: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 12: Atlas powers the exit
+PASS Level 12: campaign puzzle clears
+PASS Level 13 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 13 powers its satellite
+PASS Level 13 reaches deck 3
+PASS Level 13: two sealed chambers
+PASS Level 13: partition blocks crossover
+PASS Level 13: Atlas opens Ember's door
+PASS Level 13: robot switch preserves position
+PASS Level 13: Ember opens Atlas's door
+PASS Level 13: upper rail blocks a grounded robot
+PASS Level 13: all linked lights unlock the vault
+PASS Level 13: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 13: Atlas powers the exit
+PASS Level 13: campaign puzzle clears
+PASS Level 14 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 14 powers its satellite
+PASS Level 14 reaches deck 3
+PASS Level 14: two sealed chambers
+PASS Level 14: partition blocks crossover
+PASS Level 14: Atlas opens Ember's door
+PASS Level 14: robot switch preserves position
+PASS Level 14: Ember opens Atlas's door
+PASS Level 14: upper rail blocks a grounded robot
+PASS Level 14: all linked lights unlock the vault
+PASS Level 14: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 14: Atlas powers the exit
+PASS Level 14: campaign puzzle clears
+PASS Level 15 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 15 powers its satellite
+PASS Level 15 reaches deck 3
+PASS Level 15: two sealed chambers
+PASS Level 15: partition blocks crossover
+PASS Level 15: Atlas opens Ember's door
+PASS Level 15: robot switch preserves position
+PASS Level 15: Ember opens Atlas's door
+PASS Level 15: upper rail blocks a grounded robot
+PASS Level 15: all linked lights unlock the vault
+PASS Level 15: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 15: Atlas powers the exit
+PASS Level 15: campaign puzzle clears
+PASS Level 16 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 16 powers its satellite
+PASS Level 16 reaches deck 3
+PASS Level 16: two sealed chambers
+PASS Level 16: partition blocks crossover
+PASS Level 16: Atlas opens Ember's door
+PASS Level 16: robot switch preserves position
+PASS Level 16: Ember opens Atlas's door
+PASS Level 16: upper rail blocks a grounded robot
+PASS Level 16: all linked lights unlock the vault
+PASS Level 16: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 16: Atlas powers the exit
+PASS Level 16: campaign puzzle clears
+PASS Level 17 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 17 powers its satellite
+PASS Level 17 reaches deck 3
+PASS Level 17: two sealed chambers
+PASS Level 17: partition blocks crossover
+PASS Level 17: Atlas opens Ember's door
+PASS Level 17: robot switch preserves position
+PASS Level 17: Ember opens Atlas's door
+PASS Level 17: upper rail blocks a grounded robot
+PASS Level 17: all linked lights unlock the vault
+PASS Level 17: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 17: Atlas powers the exit
+PASS Level 17: campaign puzzle clears
+PASS Level 18 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 18 powers its satellite
+PASS Level 18 reaches deck 3
+PASS Level 18: two sealed chambers
+PASS Level 18: partition blocks crossover
+PASS Level 18: Atlas opens Ember's door
+PASS Level 18: robot switch preserves position
+PASS Level 18: Ember opens Atlas's door
+PASS Level 18: upper rail blocks a grounded robot
+PASS Level 18: all linked lights unlock the vault
+PASS Level 18: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 18: Atlas powers the exit
+PASS Level 18: campaign puzzle clears
+PASS Level 19 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 19 powers its satellite
+PASS Level 19 reaches deck 3
+PASS Level 19: two sealed chambers
+PASS Level 19: partition blocks crossover
+PASS Level 19: Atlas opens Ember's door
+PASS Level 19: robot switch preserves position
+PASS Level 19: Ember opens Atlas's door
+PASS Level 19: upper rail blocks a grounded robot
+PASS Level 19: all linked lights unlock the vault
+PASS Level 19: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 19: Atlas powers the exit
+PASS Level 19: campaign puzzle clears
+PASS Level 20 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 20 powers its satellite
+PASS Level 20 reaches deck 3
+PASS Level 20: two sealed chambers
+PASS Level 20: partition blocks crossover
+PASS Level 20: Atlas opens Ember's door
+PASS Level 20: robot switch preserves position
+PASS Level 20: Ember opens Atlas's door
+PASS Level 20: upper rail blocks a grounded robot
+PASS Level 20: all linked lights unlock the vault
+PASS Level 20: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 20: Atlas powers the exit
+PASS Final relay enables archive tuning
+PASS Final exit records evacuation without archive
+PASS Level 20: campaign puzzle clears
+PASS Level 20 reaches deck 2
+PASS Satellite rack stays locked before switching
+PASS Sector 20 powers its satellite
+PASS Level 20 reaches deck 3
+PASS Level 20: two sealed chambers
+PASS Level 20: partition blocks crossover
+PASS Level 20: Atlas opens Ember's door
+PASS Level 20: robot switch preserves position
+PASS Level 20: Ember opens Atlas's door
+PASS Level 20: upper rail blocks a grounded robot
+PASS Level 20: all linked lights unlock the vault
+PASS Level 20: recover cells from both rooms
+PASS Wrong seal resets terminal
+PASS Level 20: Atlas powers the exit
+PASS Final relay enables archive tuning
+PASS Final exit records archive recovery
+PASS Level 20: campaign puzzle clears
+PASS Mirror reflects movement across the partition
+PASS Mirror sends the jump command to both robots
+PASS Mirror off stops steering the inactive robot
+PASS Skybridge glazing contains Atlas
+PASS Seed vault register can be inspected
+PASS Return from the satellite to the main deck
+PASS Invalid negative progress clamps to zero
+PASS Excess progress clamps to campaign length
+PASS Invalid cosmetic indexes clamp
+PASS NaN preference uses safe default
+PASS Infinite preferences use safe default
+PASS Out-of-range color values clamp
+PASS Level 1 cached satellite button 0 matches geometry
+PASS Level 1 cached satellite button 1 matches geometry
+PASS Level 2 cached satellite button 0 matches geometry
+PASS Level 2 cached satellite button 1 matches geometry
+PASS Level 3 cached satellite button 0 matches geometry
+PASS Level 3 cached satellite button 1 matches geometry
+PASS Level 4 cached satellite button 0 matches geometry
+PASS Level 4 cached satellite button 1 matches geometry
+PASS Level 5 cached satellite button 0 matches geometry
+PASS Level 5 cached satellite button 1 matches geometry
+PASS Level 6 cached satellite button 0 matches geometry
+PASS Level 6 cached satellite button 1 matches geometry
+PASS Level 7 cached satellite button 0 matches geometry
+PASS Level 7 cached satellite button 1 matches geometry
+PASS Level 7 cached satellite button 2 matches geometry
+PASS Level 8 cached satellite button 0 matches geometry
+PASS Level 8 cached satellite button 1 matches geometry
+PASS Level 8 cached satellite button 2 matches geometry
+PASS Level 9 cached satellite button 0 matches geometry
+PASS Level 9 cached satellite button 1 matches geometry
+PASS Level 9 cached satellite button 2 matches geometry
+PASS Level 10 cached satellite button 0 matches geometry
+PASS Level 10 cached satellite button 1 matches geometry
+PASS Level 10 cached satellite button 2 matches geometry
+PASS Level 11 cached satellite button 0 matches geometry
+PASS Level 11 cached satellite button 1 matches geometry
+PASS Level 11 cached satellite button 2 matches geometry
+PASS Level 12 cached satellite button 0 matches geometry
+PASS Level 12 cached satellite button 1 matches geometry
+PASS Level 12 cached satellite button 2 matches geometry
+PASS Level 13 cached satellite button 0 matches geometry
+PASS Level 13 cached satellite button 1 matches geometry
+PASS Level 13 cached satellite button 2 matches geometry
+PASS Level 14 cached satellite button 0 matches geometry
+PASS Level 14 cached satellite button 1 matches geometry
+PASS Level 14 cached satellite button 2 matches geometry
+PASS Level 15 cached satellite button 0 matches geometry
+PASS Level 15 cached satellite button 1 matches geometry
+PASS Level 15 cached satellite button 2 matches geometry
+PASS Level 16 cached satellite button 0 matches geometry
+PASS Level 16 cached satellite button 1 matches geometry
+PASS Level 16 cached satellite button 2 matches geometry
+PASS Level 17 cached satellite button 0 matches geometry
+PASS Level 17 cached satellite button 1 matches geometry
+PASS Level 17 cached satellite button 2 matches geometry
+PASS Level 18 cached satellite button 0 matches geometry
+PASS Level 18 cached satellite button 1 matches geometry
+PASS Level 18 cached satellite button 2 matches geometry
+PASS Level 19 cached satellite button 0 matches geometry
+PASS Level 19 cached satellite button 1 matches geometry
+PASS Level 19 cached satellite button 2 matches geometry
+PASS Level 20 cached satellite button 0 matches geometry
+PASS Level 20 cached satellite button 1 matches geometry
+PASS Level 20 cached satellite button 2 matches geometry
