@@ -2,6 +2,12 @@
 
 EscapeBot² is a 20-level escape-room puzzle game for Unity 6000.7.0f1. Collect three main-deck cells and one satellite cell (two from Sector 11 onward), restore the relay, and reach the exit. Level 11 introduces Atlas and Ember, two robots in sealed chambers. Their panels open routes for each other and toggle shared lights. Later levels combine linked panels, tighter routes, and low rails.
 
+## Grader quick links
+
+- [Requirement-by-requirement evidence checklist](Evidence/README.md) — direct links to code and evidence, plus remaining recording tasks.
+- [Latest automated verification](Evidence/Verification_2026-12-18.md) — 370 checks passed.
+- [Manual recording checklist](Evidence/Manual_Runtime_Checklist.md) — live demonstrations to capture.
+
 ## Play
 
 Open this folder in Unity Hub. Open `Assets/Outpost.unity` and press Play.
