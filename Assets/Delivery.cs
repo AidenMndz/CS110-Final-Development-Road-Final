@@ -114,7 +114,7 @@ public sealed class Delivery
     public bool GateOpen { get; private set; }
     public bool Complete { get; private set; }
     public Vector2 Position => robots[ActiveRobot];
-    public string Status { get; private set; } = "Collect the berth cells and visit the satellite via the crew lift.";
+    public string Status { get; private set; } = "Collect berth cells, then press E at the crew lift to visit the satellite deck for more cells.";
 
     public Delivery(int level = 1)
     {
@@ -245,7 +245,11 @@ public sealed class Delivery
             LiftProgress = 0;
             Deck = (Deck + 1) % (TopDeck + 1);
             Mirror = false;
-            Status = Deck == 0 ? "Service deck." : "Inspect the crew desk. Return to lift for the next deck.";
+            Status = Deck == 0
+                ? "Main deck. Missing cells? Press E at the lift to visit the satellite deck."
+                : Deck == 1
+                    ? "Satellite deck: follow the west bridge for the remaining cells. Press E at the lift to return."
+                    : "Observation deck: inspect the crew desk. Press E at the lift to return.";
             return;
         }
         if (Deck > 0)
