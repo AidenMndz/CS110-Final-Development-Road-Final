@@ -1,78 +1,99 @@
-# Manual runtime evidence checklist
+# Recording checklist
 
-Use this during a real run of the Unity game. Check a box only after the action succeeds in the running game. Save the screen recording or screenshots with the date and build/version in the filename.
+Start with the current standalone macOS build. Name each recording with the requirement ID, feature, and date. Keep the full action visible; do not splice separate attempts into one continuous test.
 
-## Before recording
+## Prepare
 
-- [ ] Open the current Unity project and confirm the version shown in ProjectSettings/ProjectVersion.txt.
-- [ ] Record the commit or version being tested.
-- [ ] Start a screen recording with game audio if available. Keep the controls and game state visible.
-- [ ] Do not edit old footage to make it look like a new test.
+- [ ] Confirm the current app opens and note its build name/version.
+- [ ] Start the screen recording with the game window and readable controls visible.
+- [ ] Save the finished files in `Evidence/` and add links to [README.md](README.md).
+- [ ] If a feature fails, record the failure accurately and report it instead of claiming it passed.
 
-## Required runtime demonstrations
+## Selected requirement demonstrations
 
-### R01 — working project foundation
+### R01 — Working project foundation
 
-- [ ] Show the game starting, the current scene, and a playable level.
-- [ ] Show the main controls and a complete short gameplay segment.
-- [ ] Point out which code and assets you personally made or changed.
+- [ ] Show the standalone app opening, main menu, controls, and a playable level.
+- [ ] Capture a short unedited gameplay segment.
+- [ ] Explain which code you worked on and how to run the project.
 
-### R02 — saved progress
+### R02 — Save and restore progress
 
-- [ ] Complete or unlock a level, then exit the game completely.
-- [ ] Reopen the game and show the same progress restored.
-- [ ] If practical, also show the invalid-save recovery test without overwriting your normal save.
+- [ ] Make a visible progress change, close the app fully, reopen it, and show the change restored.
+- [ ] Demonstrate invalid-save recovery only with a separate test save/profile.
 
-### R03 — branching story
+### R03 — Branching story or mission state
 
-- [ ] Play the evacuation ending from the final relay.
-- [ ] Restart or load a clean test save and play the archive ending.
-- [ ] Keep each ending screen visible long enough to read.
+- [ ] Show the evacuation ending.
+- [ ] Show the archive ending from a separate run or clean save.
+- [ ] Show the choice/condition that leads to each outcome.
 
-### R04 — persistent settings
+### R04 — Persistent settings
 
-- [ ] Change a robot color or cosmetic.
-- [ ] Exit and reopen the game.
-- [ ] Show the setting still selected.
+- [ ] Change a robot color or cosmetic, close and reopen the app, and show the setting persisted.
 
-### R06 — reusable dialogue
+### R06 — Reusable dialogue
 
-- [ ] Trigger dialogue in two different situations or sectors.
-- [ ] Show the text and interaction that advances it.
-- [ ] Explain where a developer adds another dialogue entry.
+- [ ] Trigger dialogue in two situations or sectors.
+- [ ] Show how the player advances the dialogue.
+- [ ] Explain where another dialogue entry is added in the project.
 
-### R09 — modular architecture
+### R08 — Accessible controls and interface
 
-- [ ] Show the architecture map in Evidence/ARCHITECTURE.md.
-- [ ] Open the named source files and explain one input-to-gameplay path and each class responsibility.
-- [ ] Identify the documented change and its focused regression checks.
+- [ ] Show keyboard controls, readable contrast, and clear feedback in the game.
+- [ ] Show one accessibility improvement being tried by a user and record what changed for them.
 
-### R11 — safe input and data handling
+### R09 — Modular architecture
 
-- [ ] Show the documented threat and validation rules in Evidence/SECURITY.md.
-- [ ] Demonstrate invalid input handling with a test save or automated checks.
-- [ ] Do not expose private tokens, personal data, or your normal save file.
+- [ ] Open [ARCHITECTURE.md](ARCHITECTURE.md) and explain the module diagram in your own words.
+- [ ] Trace one input from `RelayOutpost` through `Delivery` to the visible game result.
+- [ ] Explain the documented change and its focused regression checks.
 
-### R12 — performance improvement
+### R10 — Automated regression tests
 
-- [ ] Show the before/after measurement and repeatable benchmark steps in Evidence/PERFORMANCE.md.
-- [ ] Explain what changed, what was measured, and the limits of the benchmark.
+- [ ] Show the command and result for `dotnet run --project Checks/Checks.csproj -p:UseAppHost=false`.
+- [ ] Show the injected-defect result from `bash Checks/verify-defect.sh`.
+- [ ] Explain one normal case, one boundary case, and one failure case.
 
-### R13 — external playtest and revision
+### R11 — Secure input and data handling
 
-- [ ] Have three real, consenting people try the game independently.
-- [ ] Ask each person to complete the same short task without coaching.
-- [ ] Save their actual feedback. Do not write answers for them.
-- [ ] Pick one observed issue, make a fix, and retest the same task.
-- [ ] Record the fix and retest evidence in the playtest log.
+- [ ] Explain the threats and validation rules in [SECURITY.md](SECURITY.md).
+- [ ] Show invalid values handled safely using tests or a separate test profile.
+- [ ] Do not expose personal data, credentials, or your normal save file.
 
-## Files to save
+### R12 — Performance improvement
 
-Use clear names, for example:
+- [ ] Show the before/after results and method in [PERFORMANCE.md](PERFORMANCE.md).
+- [ ] Explain what was optimized, what was measured, and the benchmark limits.
 
-- `Evidence/Runtime_R02_SaveRestore_YYYY-MM-DD.mp4`
-- `Evidence/Runtime_R03_Endings_YYYY-MM-DD.mp4`
-- `Evidence/Runtime_R04_Settings_YYYY-MM-DD.mp4`
-- `Evidence/Playtest_Log_YYYY-MM-DD.md`
+### R15 — Three distinct levels or scenarios
 
-Keep the capture focused and honest. A code-model check is useful evidence, but it does not replace a live demonstration when the requirement asks for one.
+- [ ] Show three meaningfully different scenarios, including visual or puzzle differences.
+- [ ] Identify the shared systems used across them.
+
+### R22 — Repeatable build and release pipeline
+
+- [ ] Show the build command or Unity build action and its successful result.
+- [ ] Show the versioned artifact name and the checks run before building.
+- [ ] Explain how to return to the prior working build using the notes in the project README.
+
+## If R13 is selected — External playtest and revision
+
+- [x] Three people submitted consented form responses; see [Playtest_Log_2026-12-18.md](Playtest_Log_2026-12-18.md).
+- [ ] Record one tester repeating the route after the lift-guidance fix and whether they find the remaining cells without help.
+- [ ] Add the live retest result and recording link to the playtest log.
+
+## Add recordings here
+
+Use clear filenames, for example:
+
+- `Runtime_R01_Standalone_YYYY-MM-DD.mp4`
+- `Runtime_R02_SaveRestore_YYYY-MM-DD.mp4`
+- `Runtime_R03_BothEndings_YYYY-MM-DD.mp4`
+- `Runtime_R04_Settings_YYYY-MM-DD.mp4`
+- `Runtime_R06_Dialogue_YYYY-MM-DD.mp4`
+- `Runtime_R08_Accessibility_YYYY-MM-DD.mp4`
+- `Runtime_R09_CodeWalkthrough_YYYY-MM-DD.mp4`
+- `Runtime_R10_RegressionTests_YYYY-MM-DD.mp4`
+- `Runtime_R15_ThreeScenarios_YYYY-MM-DD.mp4`
+- `Runtime_R22_BuildPipeline_YYYY-MM-DD.mp4`
