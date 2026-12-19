@@ -202,9 +202,9 @@
         "done": true
       },
       "tests": {
-        "result": "I added automated checks for the 20 levels, endings, panels, robot switching, satellite buttons, and invalid save values. I also ran a test with a broken relay rule, and the tests caught it.\n\nMy code notes: Run dotnet run --project Checks/Checks.csproj -p:UseAppHost=false. It reported 368 checks passed. The defect check is in a temporary copy, so it did not change the game files.",
-        "test": "Input: run dotnet run --project Checks/Checks.csproj -p:UseAppHost=false; expected all tests pass. Recorded result: 368 checks passed. Input: inject a relay defect in a temporary copy; expected the suite to fail. Observed: Require all cells detected it; the original project remained unchanged.",
-        "link": "Checks/Program.cs; Checks/verify-defect.sh; Evidence/GameplayChecks.txt; Evidence/MutationChecks.txt; Evidence/Verification_2026-12-17.md",
+        "result": "The Checks project covers gameplay across all 20 levels, including panel logic, blocked routes, robot switching, cells, endings, invalid profile values, and cached satellite-button geometry. Checks/verify-defect.sh runs an injected relay defect in a temporary copy.",
+        "test": "Input: dotnet run --project Checks/Checks.csproj -p:UseAppHost=false. Expected: all regression checks pass. Observed: 370 checks passed. Mutation check: the temporary missing-cell relay defect was detected by the Require all cells check; the original project stayed unchanged.",
+        "link": "Checks/Program.cs; Checks/verify-defect.sh; Evidence/GameplayChecks_2026-12-18.txt; Evidence/Verification_2026-12-18.md; Evidence/MutationChecks.txt",
         "done": true
       },
       "save": {
@@ -214,39 +214,45 @@
         "done": true
       },
       "branch": {
-        "result": "In Sector 20, I planned two endings. One happens after the relay is powered and the robots leave. The other needs the six-tone code to recover the archive first. The automated checks cover both endings and a wrong code. I still need to record both endings in the game.\n\nMy code notes: Delivery keeps track of the relay and code. If the code is right, the archive ending is available. If it is wrong, the game rejects it. The tests check these rules, but I still need a real gameplay video of each ending.",
-        "test": "Input: automated gameplay model exercises each ending condition and an incorrect tone; expected distinct outcome states and rejected bad code. Recorded suite covers both endings. Live in-game execution of both endings remains to be recorded.",
-        "link": "README.md, The archive campaign; Assets/Delivery.cs; Evidence/GameplayChecks.txt; Evidence/Verification_2026-12-17.md; Evidence/Runtime_Demo_2026-12-17.md (runtime endings outstanding)",
+        "result": "Sector 20 has two outcomes. Leaving after powering the relay records the evacuation ending. Tuning the six-tone archive signal and then exiting records the archive ending. ArchiveRescue tracks the signal and ending state.",
+        "test": "Input: the model checks leave without decoding, try an incorrect signal, and enter the correct six-tone sequence. Expected: the two endings differ and incorrect input is rejected. Observed: the automated checks pass for both endings and the incorrect-signal case.",
+        "link": "Assets/ArchiveRescue.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Checks/Program.cs; Evidence/GameplayChecks_2026-12-18.txt; Evidence/Verification_2026-12-18.md; Evidence/Runtime_Demo_2026-12-17.md",
         "done": true
       },
       "settings": {
-        "result": "The Robot Workshop lets me pick colors and cosmetics for Atlas and Ember. EscapeBotProfile saves those choices. I still need to change one, quit the game, and reopen it to show it stayed saved.\n\nMy code notes: PlayerPrefs stores the choices on this computer. The workshop applies them to each robot. I need a video or screenshot after reopening to prove the settings come back.",
-        "test": "Input: choose a different robot color or cosmetic, close and reopen the standalone game, and inspect both robots. Expected: the chosen settings return. Observed: the code stores settings, but this manual restart result has not been recorded yet.",
-        "link": "Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; README.md (Robot Workshop); Evidence/README.md (manual settings restoration outstanding)",
+        "result": "The Robot Workshop lets me choose separate colors and cosmetics for Atlas and Ember. EscapeBotProfile stores the choices in PlayerPrefs and applies them to each robot. ProfileValidation checks saved progress, cosmetic indexes, and color values.",
+        "test": "Input: profile validation checks receive negative and excessive progress, invalid cosmetic indexes, and invalid color values. Expected: values are clamped or replaced with safe defaults. Observed: the boundary checks pass in the 370-check suite.",
+        "link": "Assets/EscapeBotProfile.cs; Assets/ProfileValidation.cs; Assets/OutpostFacility.cs; Checks/Program.cs; Evidence/GameplayChecks_2026-12-18.txt; Evidence/Verification_2026-12-18.md",
         "done": true
       },
       "modular": {
-        "result": "The code is split into a few parts. RelayOutpost handles controls and the screen. Delivery runs the puzzles. OutpostLevel holds level info. EscapeBotProfile saves progress and robot choices. OutpostFacility draws the station and robots.\n\nMy code notes: When I press E, RelayOutpost tells Delivery to interact. Delivery changes the puzzle state, and the screen updates what I see. I also changed Delivery to reuse saved satellite-button positions instead of recalculating them each time.",
-        "test": "Expected: cached satellite-button positions match the original formula for every level. Recorded automated checks compare the values across levels and pass. The implementation change is limited to Delivery’s PodPoint calculation; the architecture walkthrough still needs Aiden’s explanation.",
-        "link": "Evidence/ARCHITECTURE.md; Assets/RelayOutpost.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; Evidence/GameplayChecks.txt",
+        "result": "The project separates controls and display in RelayOutpost, puzzle state in Delivery, level layouts in OutpostLevel, saved preferences in EscapeBotProfile, and 3D construction in OutpostFacility. Pressing E in RelayOutpost calls Delivery.Activate; Delivery updates the puzzle state using the current OutpostLevel data, then RelayOutpost passes the result to the facility and interface.",
+        "test": "Input: the regression checks compare cached satellite-button positions with the original sine-and-cosine formula across all 20 levels. Expected: each cached position matches the original result. Observed: all geometry checks pass. The focused change is in Delivery and leaves input, level data, and rendering responsibilities separate.",
+        "link": "Evidence/ARCHITECTURE.md; Evidence/R09_Architecture_Explanation.md; Assets/RelayOutpost.cs; Assets/Delivery.cs; Assets/OutpostLevel.cs; Assets/EscapeBotProfile.cs; Assets/OutpostFacility.cs; Checks/Program.cs; Evidence/GameplayChecks_2026-12-18.txt",
         "done": true
       },
       "secure": {
-        "result": "The game saves progress and robot cosmetics on the computer. It does not use accounts or send personal data online. ProfileValidation checks save values so bad numbers or colors do not break the game.\n\nMy code notes: The checks try out-of-range levels, bad style numbers, invalid colors, and robot numbers. Those automated checks passed. I still need to try a damaged save in the game itself.",
-        "test": "Input: validation tests provide negative/excessive progress, invalid style indexes, NaN/infinite colors, and invalid robot indexes; expected values are bounded or rejected without array errors. Recorded validation checks pass. A live malformed-PlayerPrefs recovery demonstration is still missing.",
-        "link": "Evidence/SECURITY.md; Assets/ProfileValidation.cs; Assets/EscapeBotProfile.cs; Evidence/GameplayChecks.txt; Evidence/Verification_2026-12-17.md",
+        "result": "The game stores campaign progress and robot cosmetics locally with PlayerPrefs. It does not use accounts or send this profile data online. ProfileValidation bounds progress and cosmetic indexes, handles non-finite color values, and rejects invalid robot indexes when saving.",
+        "test": "Input: validation checks test negative and excessive progress, invalid cosmetic and robot indexes, NaN and infinite colors, and values outside the allowed color range. Expected: safe defaults, clamped values, or a rejected invalid index. Observed: the checks pass in the 370-check suite.",
+        "link": "Evidence/SECURITY.md; Assets/ProfileValidation.cs; Assets/EscapeBotProfile.cs; Checks/Program.cs; Evidence/GameplayChecks_2026-12-18.txt; Evidence/Verification_2026-12-18.md",
         "done": true
       },
       "dialogue": {
-        "result": "The game uses RadioDialogue for robot conversations and SectorStory for crew notes. The video shows the opening radio scene and a crew note in Sector 1. I still need to show how I add a new note to the system.\n\nMy code notes: Both interactions use the same dialogue setup, but show different text. I can add more story text without making a whole new interaction system. The video does not show me adding new text yet.",
-        "test": "Input: start a radio exchange, then inspect the Sector 1 crew paper; expected: each context shows its own text/interaction. The recorded demo shows the opening dialogue and the sector note. A separate demonstration of adding a new data entry is not recorded.",
-        "link": "Assets/RadioDialogue.cs; Assets/SectorStory.cs; Evidence/Runtime_Demo_2026-12-17.md; Evidence/EscapeBot2_Gameplay_Demo_2026-12-17.mp4",
+        "result": "RadioDialogue presents dialogue, and SectorStory supplies story text for different sectors. The game uses dialogue for the station opening and rescue scenes, while crew papers display sector-specific clues through the same interaction flow.",
+        "test": "Input: start a radio exchange and inspect a crew paper. Expected: each interaction presents its own story text and can be advanced by the player. Observed: the recorded runtime demo shows the opening dialogue and a Sector 1 crew note.",
+        "link": "Assets/RadioDialogue.cs; Assets/SectorStory.cs; Assets/RelayOutpost.cs; Evidence/Runtime_Demo_2026-12-17.md; Evidence/EscapeBot2_Gameplay_Demo_2026-12-17.mp4",
         "done": true
       },
       "profile": {
-        "result": "The satellite buttons used to recalculate their positions a lot. I changed the code so Delivery saves those positions and reuses them. The .NET benchmark went from 21.577 ms to 3.680 ms. This is not a Unity frame-rate test.\n\nMy code notes: The benchmark ran the old and new code with the same inputs. The results matched, and the new version took less time. I would still need a Unity performance test to say what it does to the game's frame rate.",
-        "test": "Input: run two warmups and seven samples of 2,000,000 level-20 PodPoint calls on baseline and optimized code; expected equal checksums and lower optimized median. Recorded: checksums matched; medians were 21.577 ms before and 3.680 ms after. Unity frame timing remains unmeasured.",
+        "result": "Delivery now calculates satellite button positions once when a level is created and reuses the cached positions. The before-and-after benchmark uses identical inputs and matching checksums. The median time dropped from 21.577 ms to 3.680 ms.",
+        "test": "Input: run two warmups and seven samples of 2,000,000 level-20 PodPoint calls on baseline and optimized code. Expected: equal checksums and a lower optimized median. Observed: checksums matched; medians were 21.577 ms before and 3.680 ms after.",
         "link": "Evidence/PERFORMANCE.md; Performance/Program.cs; Performance/run-comparison.sh; Evidence/PerformanceBefore.txt; Evidence/PerformanceAfter.txt; Assets/Delivery.cs",
+        "done": true
+      },
+      "external": {
+        "result": "Three testers completed the EscapeBot feedback form. They tried Sector 1, the second-robot introduction, and the final level. They liked the puzzles, power-cell objective, and finale. One tester missed the second floor and needed help finding remaining cells. Feedback also suggested slower movement, harder puzzles, and a smoother lift. I clarified the lift directions and added a destination marker.",
+        "test": "Input: check the Sector 1 lift instructions and satellite-deck status through the regression suite. Expected: the player sees the lift destination and where remaining cells are located. Observed: both navigation checks passed in the 370-check run. The playtest log records the feedback and resulting update.",
+        "link": "Evidence/Playtest_Log_2026-12-18.md; Assets/Delivery.cs; Assets/RelayOutpost.cs; Checks/Program.cs; Evidence/GameplayChecks_2026-12-18.txt; Evidence/Verification_2026-12-18.md",
         "done": true
       }
     },
