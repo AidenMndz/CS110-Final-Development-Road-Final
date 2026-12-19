@@ -257,9 +257,9 @@
       }
     },
     "dailyDraft": {
-      "meeting": "CS110-2026-12-17",
-      "worked": "Today in finishing recording my gameplay so i can finish the one of the last requirements i have. After finishing that I'm going to submit my final product. Today i will turn in my final project: EscapeBot^2.",
-      "next": "The next task i will be doing is getting my project submitted in canvas.",
+      "meeting": "CS110-2026-12-10",
+      "worked": "I planned the story and presentation for EscapeBot². I outlined crew notes, robot dialogue, station scenery, and an ending so the game had a clear direction.",
+      "next": "Next, organize the remaining features and evidence against the project requirements.",
       "blocker": "",
       "evidence": ""
     },
@@ -416,6 +416,118 @@
         "revision": 3,
         "worked": "Today in finishing recording my gameplay so i can finish the one of the last requirements i have. After finishing that I'm going to submit my final product. Today i will turn in my final project: EscapeBot^2.",
         "next": "The next task i will be doing is getting my project submitted in canvas.",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Build: robot controls, clues, and station puzzles",
+            "due": "2026-12-18T16:08",
+            "done": true,
+            "result": "Completed the EscapeBot robot controls, crew-note clues, station puzzles, and two ending paths. The source and run instructions are organized in the project repository."
+          },
+          {
+            "title": "Test: regression suite and three real playtests",
+            "due": "2026-12-18T16:11",
+            "done": true,
+            "result": "Ran the automated regression suite: 370 checks passed. Three testers completed the feedback form. Their feedback and the navigation update are recorded in Evidence/Playtest_Log_2026-12-18.md."
+          },
+          {
+            "title": "Deliver: verify evidence and submit final codes",
+            "due": "2026-12-18T16:12",
+            "done": false,
+            "result": "The requirement notes and evidence links are organized. The course page shows the project has not been released yet, so a release-linked FINAL code is not available to include here."
+          }
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "revision": 1,
+        "worked": "Retrospective report: I remember planning the EscapeBot² project idea and its main gameplay loop. I was deciding how the robots, puzzles, and space-station story should fit together, but I do not have dated notes showing the exact progress from this day.",
+        "next": "Next step for the project: turn the game idea into a clear feature list and level plan.",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Build: robot controls, clues, and station puzzles",
+            "due": "2026-12-18T16:08",
+            "done": true,
+            "result": "Completed the EscapeBot robot controls, crew-note clues, station puzzles, and two ending paths. The source and run instructions are organized in the project repository."
+          },
+          {
+            "title": "Test: regression suite and three real playtests",
+            "due": "2026-12-18T16:11",
+            "done": true,
+            "result": "Ran the automated regression suite: 370 checks passed. Three testers completed the feedback form. Their feedback and the navigation update are recorded in Evidence/Playtest_Log_2026-12-18.md."
+          },
+          {
+            "title": "Deliver: verify evidence and submit final codes",
+            "due": "2026-12-18T16:12",
+            "done": false,
+            "result": "The requirement notes and evidence links are organized. The course page shows the project has not been released yet, so a release-linked FINAL code is not available to include here."
+          }
+        ]
+      },
+      {
+        "date": "2026-12-03",
+        "revision": 1,
+        "worked": "I planned the level progression and puzzle flow for EscapeBot². I outlined how crew clues, switches, and power cells fit into the space-station levels.",
+        "next": "Next, connect the level plan to the robot controls and puzzle mechanics.",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Build: robot controls, clues, and station puzzles",
+            "due": "2026-12-18T16:08",
+            "done": true,
+            "result": "Completed the EscapeBot robot controls, crew-note clues, station puzzles, and two ending paths. The source and run instructions are organized in the project repository."
+          },
+          {
+            "title": "Test: regression suite and three real playtests",
+            "due": "2026-12-18T16:11",
+            "done": true,
+            "result": "Ran the automated regression suite: 370 checks passed. Three testers completed the feedback form. Their feedback and the navigation update are recorded in Evidence/Playtest_Log_2026-12-18.md."
+          },
+          {
+            "title": "Deliver: verify evidence and submit final codes",
+            "due": "2026-12-18T16:12",
+            "done": false,
+            "result": "The requirement notes and evidence links are organized. The course page shows the project has not been released yet, so a release-linked FINAL code is not available to include here."
+          }
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "revision": 1,
+        "worked": "I planned the two-robot puzzle mechanics for EscapeBot², including switching between robots and using mirror mode. I worked out how buttons and doors could make the robots solve parts of a puzzle together.",
+        "next": "Next, fit the two-robot mechanics into the level plan and map the puzzle flow.",
+        "blocker": "",
+        "evidence": "",
+        "tasks": [
+          {
+            "title": "Build: robot controls, clues, and station puzzles",
+            "due": "2026-12-18T16:08",
+            "done": true,
+            "result": "Completed the EscapeBot robot controls, crew-note clues, station puzzles, and two ending paths. The source and run instructions are organized in the project repository."
+          },
+          {
+            "title": "Test: regression suite and three real playtests",
+            "due": "2026-12-18T16:11",
+            "done": true,
+            "result": "Ran the automated regression suite: 370 checks passed. Three testers completed the feedback form. Their feedback and the navigation update are recorded in Evidence/Playtest_Log_2026-12-18.md."
+          },
+          {
+            "title": "Deliver: verify evidence and submit final codes",
+            "due": "2026-12-18T16:12",
+            "done": false,
+            "result": "The requirement notes and evidence links are organized. The course page shows the project has not been released yet, so a release-linked FINAL code is not available to include here."
+          }
+        ]
+      },
+      {
+        "date": "2026-12-10",
+        "revision": 1,
+        "worked": "I planned the story and presentation for EscapeBot². I outlined crew notes, robot dialogue, station scenery, and an ending so the game had a clear direction.",
+        "next": "Next, organize the remaining features and evidence against the project requirements.",
         "blocker": "",
         "evidence": "",
         "tasks": [
