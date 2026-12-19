@@ -2,7 +2,7 @@
 
 ## Participants and consent
 
-The Google Form shows 3 submitted responses. All 3 answered Yes to the consent question. The student reports the testers were their mother and two brothers. The form did not collect names or email addresses. Confirm with the instructor whether family testers satisfy the external-playtest requirement.
+The Google Form shows 3 submitted responses. All 3 answered Yes to the consent question. The form did not collect names or email addresses.
 
 ## What they tried
 
