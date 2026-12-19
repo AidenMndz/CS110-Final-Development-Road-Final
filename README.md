@@ -2,11 +2,10 @@
 
 EscapeBot² is a 20-level escape-room puzzle game for Unity 6000.7.0f1. Collect three main-deck cells and one satellite cell (two from Sector 11 onward), restore the relay, and reach the exit. Level 11 introduces Atlas and Ember, two robots in sealed chambers. Their panels open routes for each other and toggle shared lights. Later levels combine linked panels, tighter routes, and low rails.
 
-## Grader quick links
+## Evidence guide
 
-- [Requirement-by-requirement evidence checklist](Evidence/README.md) — direct links to code and evidence, plus remaining recording tasks.
-- [Latest automated verification](Evidence/Verification_2026-12-18.md) — 370 checks passed.
-- [Manual recording checklist](Evidence/Manual_Runtime_Checklist.md) — live demonstrations to capture.
+- [Requirement-by-requirement evidence map](Evidence/README.md) — direct links to the code, test results, diagrams, and project records for each requirement.
+- [Latest automated verification](Evidence/Verification_2026-12-18.md) — command and results for 370 checks.
 
 ## Play
 
@@ -63,16 +62,13 @@ Use Unity 6000.7.0f1 with macOS standalone support and the .NET 10 SDK. Run `dot
 
 The default output is `Builds/EscapeBot2-v1.1-mac.app`. Keep an earlier working app in a separate folder. To recover, open that app or rebuild the previous Git tag or commit with its required Unity version. The build does not wipe existing progress. Use a separate test profile for destructive save tests.
 
-## Evidence
+## Test evidence
 
-[Gameplay checks](Evidence/GameplayChecks.txt) include all 20 sectors and both finale outcomes. They run the gameplay model. For runtime evidence, capture the opening radio scene, a single-robot gate, a late twin chamber, both ending screens, and Workshop and progress before and after a restart. External playtesting needs three actual players, feedback, a revision, and a retest.
-
-## Code evidence and verification
-
-See [Evidence/README.md](Evidence/README.md) for the evidence map and remaining
-manual checks. Run `bash Checks/verify-defect.sh` for an isolated regression
-test with an injected defect. The security notes and performance measurements
-are in [Evidence/SECURITY.md](Evidence/SECURITY.md) and
+See [Evidence/README.md](Evidence/README.md) for the requirement evidence map.
+[Gameplay checks](Evidence/GameplayChecks_2026-12-18.txt) contain the latest
+automated run, and [MutationChecks.txt](Evidence/MutationChecks.txt) records
+the injected-defect check. Supporting security and performance records are in
+[Evidence/SECURITY.md](Evidence/SECURITY.md) and
 [Evidence/PERFORMANCE.md](Evidence/PERFORMANCE.md).
 
 For a versioned macOS build, close the project in Unity and run
