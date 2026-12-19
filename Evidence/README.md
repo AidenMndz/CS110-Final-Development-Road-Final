@@ -24,3 +24,5 @@ This index maps the reported CS110 requirement IDs to the project source and sup
 - [Playtest responses and feedback summary](Playtest_Log_2026-12-18.md)
 - [Project whiteboard](EscapeBot2_Whiteboard.png) · [Editable vector version](EscapeBot2_Whiteboard.svg)
 - [Latest automated verification details](Verification_2026-12-18.md) · [Full check output](GameplayChecks_2026-12-18.txt)
+
+- [Mirror mode and robot switching gameplay recording (480p)](MirrorMode_CharacterSwitch_2026-12-18_480p.mov)
