@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 
 var game = new Delivery();
+Check(game.Status.Contains("satellite deck") && game.Status.Contains("press E"), "First-time players are told the lift reaches the satellite deck");
 game.Activate();
 Check(!game.GateOpen && game.Status.StartsWith("Out of range"), "Reject activation from spawn");
 Walk(Delivery.Relay);
@@ -15,6 +16,7 @@ for (int i = 0; i < game.Level.Cells.Length; i++)
 }
 Walk(game.Lift);
 game.Activate();
+Check(game.Deck == 1 && game.Status.Contains("Satellite deck") && game.Status.Contains("remaining cells"), "Lift explains where to find remaining cells");
 ServicePod();
 Walk(game.Lift);
 game.Activate();
